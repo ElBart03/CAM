@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Manuales Cam Pro</title>
     
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230F3C88' rx='22.5'/><path d='M25 35 h12 l5 -8 h16 l5 8 h12 a8 8 0 0 1 8 8 v24 a8 8 0 0 1 -8 8 h-50 a8 8 0 0 1 -8 -8 v-24 a8 8 0 0 1 8 -8 z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/><circle cx='50' cy='52' r='14' fill='none' stroke='white' stroke-width='6'/><circle cx='75' cy='43' r='3.5' fill='white'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230B63CE' rx='22.5'/><path d='M25 35 h12 l5 -8 h16 l5 8 h12 a8 8 0 0 1 8 8 v24 a8 8 0 0 1 -8 8 h-50 a8 8 0 0 1 -8 -8 v-24 a8 8 0 0 1 8 -8 z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/><circle cx='50' cy='52' r='14' fill='none' stroke='white' stroke-width='6'/><circle cx='75' cy='43' r='3.5' fill='white'/></svg>">
     <link rel="apple-touch-icon" id="apple-touch-icon">
     <link rel="manifest" id="pwa-manifest">
-    <meta name="theme-color" content="#F0F4F8">
+    <meta name="theme-color" content="#FFFFFF">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
     <style>
         /* Bloqueo total de selección y arrastre táctil */
@@ -25,77 +25,185 @@
             -webkit-user-drag: none; /* Evita arrastrar imágenes/elementos */
         }
         
-        /* Rediseño Estilo Bancario (Profesional, sobrio, alto contraste) */
+        /* Sistema de Diseño Go! / @Móbil */
         :root {
-            --primary: #0F3C88; /* Azul Marino Institucional */
-            --primary-dark: #0A2960;
-            --success: #1E8E3E; /* Verde Confirmación */
-            --success-dark: #145C27;
-            --danger: #D93025; /* Rojo Alerta */
-            --bg-light: #F0F4F8; /* Fondo gris/azulado muy limpio */
-            --text-dark: #202124;
-            --text-secondary: #5F6368;
+            --primary: #0B63CE;
+            --primary-dark: #084DA3;
+            --navy: #0A376E;
+            --primary-soft: #EBF3FD;
+            --success: #1E9E58;
+            --success-soft: #E8F8EE;
+            --warning: #F59E0B;
+            --warning-soft: #FEF3C7;
+            --danger: #DC2626;
+            --danger-soft: #FEE2E2;
+            --bg-light: #F5F7FA;
+            --text-dark: #1F2937;
+            --text-secondary: #6B7280;
+            --border-soft: #EAEEF4;
             --card-bg: #FFFFFF;
         }
 
         body, html {
             margin: 0; padding: 0; width: 100%; height: 100%;
             background: var(--bg-light);
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-            overflow: hidden; 
+            font-family: -apple-system, BlinkMacSystemFont, "Roboto", "SF Pro Display", "Segoe UI", sans-serif;
+            overflow: hidden;
+            color: var(--text-dark);
         }
 
         /* ----- PANTALLA DE INICIO ----- */
         #login-screen {
             position: absolute; inset: 0;
-            background: var(--bg-light); /* Fondo sólido limpio */
+            background: var(--bg-light);
             z-index: 20; display: flex; flex-direction: column;
-            padding: 20px; overflow-y: auto;
+            padding: 16px 16px 86px; overflow-y: auto;
         }
 
-        .login-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-icon { width: 44px; height: 44px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; font-weight: bold; box-shadow: 0 4px 10px rgba(15, 60, 136, 0.2); }
-        .brand-text h1 { margin: 0; font-size: 20px; font-weight: 700; color: var(--text-dark); letter-spacing: -0.3px; }
-        .brand-text span { font-size: 12px; color: var(--text-secondary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+        .login-header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--card-bg); padding: 14px 16px;
+            margin: -16px -16px 16px -16px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-icon {
+            width: 38px; height: 38px; background: var(--primary);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 20px; font-weight: 800;
+            box-shadow: 0 3px 8px rgba(11, 99, 206, 0.22);
+        }
+        .brand-text h1 { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
+        .brand-text span { font-size: 11px; color: var(--text-secondary); font-weight: 500; display: block; }
         
-        .header-actions { display: flex; gap: 10px; }
-        .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08); background: #FFF; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--primary); font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: 0.2s; }
-        .icon-btn:active { transform: scale(0.9); }
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px; border-radius: 999px;
+            background: var(--success-soft); color: var(--success);
+            font-size: 12px; font-weight: 600;
+        }
+        .status-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
 
-        .main-card { background: var(--card-bg); border-radius: 16px; padding: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.02); flex: 1; display: flex; flex-direction: column; gap: 20px; max-width: 400px; margin: 0 auto; width: 100%; border: 1px solid rgba(0,0,0,0.03); }
+        .icon-btn {
+            width: 38px; height: 38px; border-radius: 10px;
+            border: 1px solid var(--border-soft); background: var(--primary-soft);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: var(--primary); font-size: 16px; transition: 0.2s;
+        }
+        .icon-btn:active { transform: scale(0.92); }
+
+        .main-card {
+            background: var(--card-bg); border-radius: 14px; padding: 18px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            display: flex; flex-direction: column; gap: 16px;
+            max-width: 440px; margin: 0 auto; width: 100%;
+            border: 1px solid var(--border-soft);
+        }
         
-        .input-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.8px; }
-        .input-field { -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; width: 100%; padding: 14px 16px; font-size: 16px; border: 1px solid #DADCE0; border-radius: 10px; background: #FFF; outline: none; transition: all 0.2s; font-weight: 500; color: var(--text-dark); }
-        .input-field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 60, 136, 0.1); }
+        .input-group label {
+            display: block; font-size: 12px; font-weight: 700;
+            color: var(--navy); margin-bottom: 8px; letter-spacing: 0.2px;
+        }
+        .input-field {
+            -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text;
+            width: 100%; padding: 12px 14px; font-size: 15px;
+            border: 1px solid #DCE3EC; border-radius: 10px; background: #FFF;
+            outline: none; transition: all 0.2s; font-weight: 500; color: var(--text-dark);
+        }
+        .input-field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.12); }
 
         /* Teclado Numérico Integrado Desplegable */
         .numpad-wrapper { max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s; opacity: 0; }
         .numpad-wrapper.open { max-height: 300px; opacity: 1; margin-top: 10px; }
         .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .num-key { padding: 12px; font-size: 22px; font-weight: 600; border-radius: 10px; border: 1px solid #DADCE0; background: #FFF; color: var(--text-dark); cursor: pointer; display:flex; align-items:center; justify-content:center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: 0.1s; }
-        .num-key:active { background: #E8EAED; transform: scale(0.95); }
+        .num-key {
+            padding: 11px; font-size: 21px; font-weight: 600; border-radius: 10px;
+            border: 1px solid var(--border-soft); background: #FAFBFD;
+            color: var(--navy); cursor: pointer; display:flex; align-items:center; justify-content:center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: 0.1s;
+        }
+        .num-key:active { background: var(--primary-soft); transform: scale(0.95); }
 
-        .type-selector { display: flex; gap: 8px; background: #F8F9FA; padding: 4px; border-radius: 10px; border: 1px solid #DADCE0; }
-        .type-option { flex: 1; padding: 12px; text-align: center; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text-secondary); border: none; background: transparent; transition: 0.2s; }
-        .type-option.active { background: var(--primary); color: white; box-shadow: 0 2px 6px rgba(15, 60, 136, 0.2); }
+        /* Selector de Tipo (Pedido / Caso / RÁPIDO) */
+        .type-selector {
+            display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 8px;
+            background: #F8FAFC; padding: 5px; border-radius: 12px;
+            border: 1px solid var(--border-soft);
+        }
+        .type-option {
+            padding: 11px 8px; text-align: center; border-radius: 9px;
+            cursor: pointer; font-weight: 600; font-size: 14px;
+            color: var(--text-secondary); border: none; background: transparent;
+            transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .type-option.active {
+            background: var(--primary); color: white;
+            box-shadow: 0 3px 8px rgba(11, 99, 206, 0.25);
+        }
+        .type-option.rapid-option {
+            background: #FFFBEB; color: #B45309;
+            border: 1.5px solid #FCD34D; font-weight: 800; letter-spacing: 0.3px;
+        }
+        .type-option.rapid-option.active {
+            background: linear-gradient(135deg, #F59E0B, #EA580C);
+            color: #FFFFFF; border-color: transparent;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+        }
 
-        .primary-btn { flex: 1; padding: 16px 10px; border: none; background: var(--primary); color: white; font-size: 15px; font-weight: 600; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(15, 60, 136, 0.25); display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: 0.3px; transition: 0.2s; }
+        .primary-btn {
+            flex: 1; padding: 14px 12px; border: none; background: var(--primary);
+            color: white; font-size: 14px; font-weight: 600; border-radius: 10px;
+            cursor: pointer; box-shadow: 0 3px 10px rgba(11, 99, 206, 0.22);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: 0.2s;
+        }
+        .primary-btn.secondary-btn {
+            background: var(--primary-soft); color: var(--primary);
+            box-shadow: none; border: 1px solid #D2E3FA;
+        }
         .primary-btn:active { transform: scale(0.98); }
 
-        /* ----- ESCÁNER INLINE CON MODO ENFOQUE ----- */
-        #global-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); z-index: 90; opacity: 0; transition: opacity 0.3s; }
+        /* ----- ESCÁNER INLINE CON MODO ENFOQUE Y PARES SOMBREADOS ----- */
+        #global-overlay { display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(8px); z-index: 90; opacity: 0; transition: opacity 0.3s; }
         #global-overlay.active { display: block; opacity: 1; }
         
-        #scanner-flex-wrapper { display: flex; gap: 10px; align-items: center; transition: all 0.3s; border-radius: 10px; }
+        #scanner-flex-wrapper { display: flex; gap: 8px; align-items: center; transition: all 0.3s; border-radius: 10px; }
         #scanner-flex-wrapper.scanner-active { position: relative; z-index: 95; }
 
-        #code-input-container { flex: 1; height: 50px; border: 1px solid #DADCE0; border-radius: 10px; background: #FFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); position: relative; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; }
+        #code-input-container {
+            flex: 1; height: 56px; border: 1.5px solid #DCE3EC; border-radius: 10px;
+            background: #FFFFFF; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; position: relative; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden;
+        }
         #code-input-container.scanner-active { height: 120px; border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+
+        /* Pares de 2 dígitos con sombreado sutil */
+        #code-display {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 4px; position: relative; z-index: 1;
+            font-variant-numeric: tabular-nums;
+        }
+        .code-pair {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 40px; padding: 3px 5px; border-radius: 7px;
+            font-size: 24px; font-weight: 800; letter-spacing: 1px;
+            color: #CBD5E1; background: transparent;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+        .code-pair.pair-filled.pair-even {
+            background: rgba(11, 99, 206, 0.10);
+            color: var(--navy);
+        }
+        .code-pair.pair-filled.pair-odd {
+            background: rgba(100, 116, 139, 0.11);
+            color: var(--primary);
+        }
+        .code-pair .digit-empty { color: #CBD5E1; font-weight: 600; }
         
-        .floating-scan-btn { display: none; position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 95; background: var(--primary); color: white; border: none; height: 64px; border-radius: 32px; padding: 0 32px; font-size: 16px; font-weight: bold; box-shadow: 0 8px 24px rgba(15,60,136,0.5); align-items: center; gap: 10px; transition: 0.2s; }
+        .floating-scan-btn { display: none; position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 95; background: var(--primary); color: white; border: none; height: 60px; border-radius: 30px; padding: 0 32px; font-size: 16px; font-weight: 700; box-shadow: 0 8px 24px rgba(11, 99, 206, 0.45); align-items: center; gap: 10px; transition: 0.2s; }
         .floating-scan-btn:active { transform: translateX(-50%) scale(0.95); }
-        .floating-scan-btn.success { background: var(--success); box-shadow: 0 8px 24px rgba(30,142,62,0.5); }
+        .floating-scan-btn.success { background: var(--success); box-shadow: 0 8px 24px rgba(30, 158, 88, 0.45); }
 
         /* ----- PANTALLA DE CÁMARA ----- */
         #camera-app { display: none; position: fixed; inset: 0; background: black; z-index: 30; }
@@ -106,99 +214,230 @@
         .camera-header { position: absolute; top: 0; left: 0; right: 0; padding: 40px 20px 20px; background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent); display: flex; justify-content: space-between; align-items: flex-start; z-index: 10; }
         .camera-info { color: white; }
         .camera-info .code { font-size: 22px; font-weight: 700; }
-        .camera-info .type { font-size: 12px; opacity: 0.8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .camera-info .type { font-size: 12px; opacity: 0.85; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
         
-        .camera-controls-top { display: flex; gap: 12px; }
-        .control-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+        .camera-controls-top { display: flex; gap: 10px; }
+        .control-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.16); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); color: white; display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; }
         .control-btn.active { background: var(--primary); border-color: var(--primary); }
+
+        .doc-detected-badge {
+            display: none; position: absolute; top: 102px; left: 50%; transform: translateX(-50%);
+            background: rgba(11, 99, 206, 0.9); color: white; padding: 6px 14px;
+            border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 12;
+            align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            pointer-events: none; backdrop-filter: blur(6px);
+        }
 
         .camera-footer { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 20px; z-index: 10; display: flex; flex-direction: column; gap: 15px; }
         
         .thumbnails-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
-        .thumb { min-width: 50px; width: 50px; height: 50px; border-radius: 8px; overflow: hidden; border: 2px solid white; position: relative; opacity: 0.8; cursor: pointer; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+        .thumb { min-width: 50px; width: 50px; height: 50px; border-radius: 8px; overflow: hidden; border: 2px solid white; position: relative; opacity: 0.85; cursor: pointer; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
         .thumb img { width: 100%; height: 100%; object-fit: cover; }
         
         .main-controls { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; }
         
-        .back-btn { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.15); border: none; color: white; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+        .back-btn { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.16); border: none; color: white; font-size: 20px; display: flex; align-items: center; justify-content: center; }
 
         .shutter-btn { width: 74px; height: 74px; border-radius: 50%; background: transparent; border: 4px solid white; display: flex; align-items: center; justify-content: center; position: relative; margin-left: auto; margin-right: auto; }
         .shutter-btn::after { content: ''; position: absolute; inset: 3px; background: white; border-radius: 50%; transition: 0.1s; }
         .shutter-btn:active::after { transform: scale(0.85); }
 
-        .action-btn { width: 60px; height: 60px; border-radius: 50%; background: var(--success); border: none; color: white; font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(30,142,62,0.4); transform: scale(1); transition: transform 0.2s; }
+        .action-btn { width: 60px; height: 60px; border-radius: 50%; background: var(--success); border: none; color: white; font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(30, 158, 88, 0.4); transform: scale(1); transition: transform 0.2s; }
         .action-btn:active { transform: scale(0.9); }
         .action-btn:disabled { opacity: 0; pointer-events: none; }
 
-        /* ----- PANTALLA DE GALERÍA/RESUMEN ----- */
+        /* ----- PANTALLA DE GALERÍA/RESUMEN DE FOTOS ----- */
         #gallery-screen { display: none; position: fixed; inset: 0; background: var(--bg-light); z-index: 40; flex-direction: column; }
         
-        .gallery-header { background: white; padding: 40px 20px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; z-index: 2; border-bottom: 1px solid #E8EAED; }
-        .gallery-header h2 { margin: 0; font-size: 18px; color: var(--text-dark); font-weight: 700; }
-        .gallery-header p { margin: 4px 0 0 0; font-size: 13px; color: var(--text-secondary); }
+        .gallery-header { background: white; padding: 24px 18px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); display: flex; justify-content: space-between; align-items: center; z-index: 2; border-bottom: 1px solid var(--border-soft); }
+        .gallery-header h2 { margin: 0; font-size: 19px; color: var(--navy); font-weight: 800; }
+        .gallery-header p { margin: 3px 0 0 0; font-size: 13px; color: var(--text-secondary); }
 
-        .gallery-content { flex: 1; overflow-y: auto; padding: 20px; padding-bottom: 120px; }
+        .gallery-content { flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 120px; }
         
-        .summary-box { background: white; padding: 16px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #E8EAED; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+        .summary-box { background: white; padding: 14px 16px; border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--border-soft); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03); }
         .summary-box textarea { width: 100%; border: none; font-family: inherit; font-size: 14px; color: var(--text-dark); resize: none; background: transparent; outline: none; -webkit-user-select: text; user-select: text; font-weight: 500;}
 
-        .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-        .photo-card { position: relative; border-radius: 10px; overflow: hidden; background: white; border: 1px solid #E8EAED; aspect-ratio: 3/4; cursor: pointer;}
+        .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .photo-card { position: relative; border-radius: 12px; overflow: hidden; background: white; border: 1px solid var(--border-soft); aspect-ratio: 3/4; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .photo-card img { width: 100%; height: 100%; object-fit: cover; }
-        .delete-photo-btn { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; background: rgba(217, 48, 37, 0.9); color: white; border: none; border-radius: 50%; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); backdrop-filter: blur(4px); }
+        .delete-photo-btn { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; background: rgba(220, 38, 38, 0.9); color: white; border: none; border-radius: 50%; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); backdrop-filter: blur(4px); }
 
-        .fab-container { position: fixed; bottom: 30px; left: 20px; right: 20px; display: flex; justify-content: space-between; pointer-events: none; z-index: 50; }
-        
-        .fab-btn { pointer-events: auto; height: 56px; border-radius: 28px; border: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px rgba(0,0,0,0.15); color: white; padding: 0 24px; gap: 10px; }
-        
-        .fab-back { background: var(--text-dark); }
-        .fab-share { background: var(--success); padding: 0 30px; }
+        .fab-container { position: fixed; bottom: 26px; left: 20px; right: 20px; display: flex; justify-content: space-between; pointer-events: none; z-index: 50; }
+        .fab-btn { pointer-events: auto; height: 54px; border-radius: 27px; border: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px rgba(0,0,0,0.14); color: white; padding: 0 24px; gap: 10px; }
+        .fab-back { background: var(--navy); }
+        .fab-share { background: var(--success); padding: 0 28px; }
 
-        /* ----- NUEVAS VISTAS (HISTORIAL Y VISOR) ----- */
-        .history-date-header { font-weight: 800; color: var(--primary); margin: 15px 0 8px; font-size: 14px; border-bottom: 2px solid var(--primary); padding-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .history-card { background: white; padding: 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #E8EAED; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer; transition: 0.2s; }
-        .history-card:active { background: #F8F9FA; transform: scale(0.98); }
-        .history-card.caso { background: #FEF2F2; border-color: #FCA5A5; }
-        .history-card strong { color: var(--primary); font-size: 16px; }
+        /* ----- ESTILOS RESUMEN (HISTORIAL) ESTILO GO! ----- */
+        .resumen-tabs {
+            display: flex; background: white; border-bottom: 1px solid var(--border-soft);
+        }
+        .resumen-tab {
+            flex: 1; padding: 13px 10px; border: none; background: transparent;
+            font-size: 14px; font-weight: 600; color: var(--text-secondary);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            cursor: pointer; border-bottom: 2.5px solid transparent; transition: 0.2s;
+        }
+        .resumen-tab.active {
+            color: var(--navy); border-bottom-color: var(--primary);
+        }
+        .tab-count-badge {
+            min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
+            font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+            border: 1.5px solid var(--primary); color: var(--navy); background: white;
+        }
+        .resumen-tab.active .tab-count-badge {
+            background: var(--primary); color: white; border-color: var(--primary);
+        }
+
+        .stats-row {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+            margin-bottom: 16px;
+        }
+        .stat-mini-card {
+            background: white; border-radius: 12px; padding: 10px 10px 12px;
+            border: 1px solid var(--border-soft); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+        .stat-mini-label { font-size: 11px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .stat-mini-value { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: var(--text-dark); }
+        .stat-mini-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+
+        .history-date-header { font-weight: 700; color: var(--navy); margin: 14px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+        .history-card {
+            background: white; padding: 15px; border-radius: 14px; margin-bottom: 12px;
+            border: 1px solid var(--border-soft); display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03); cursor: pointer; transition: 0.2s;
+        }
+        .history-card:active { background: #F8FAFC; transform: scale(0.99); }
+        .history-card.caso { border-left: 4px solid var(--danger); }
+        .history-card strong { color: var(--navy); font-size: 16px; font-weight: 700; }
         .history-card small { color: var(--text-secondary); font-size: 12px; display: block; margin-top: 4px; }
-        .history-badge { background: #E8F0FE; color: var(--primary); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+        
+        .order-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+            margin-top: 6px; border: 1px solid var(--success); color: var(--success); background: #FFFFFF;
+        }
+        .order-pill.caso-pill {
+            border-color: var(--danger); color: var(--danger); background: var(--danger-soft);
+        }
+        .history-badge {
+            background: #F1F5F9; color: var(--text-dark); padding: 6px 11px;
+            border-radius: 999px; font-size: 12px; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
+        }
+        .edit-history-btn {
+            background: var(--primary-soft); color: var(--primary); border: none;
+            border-radius: 8px; width: 32px; height: 32px; display: flex;
+            align-items: center; justify-content: center; cursor: pointer; font-size: 13px;
+        }
+        .delete-history-btn {
+            background: var(--danger-soft); color: var(--danger); border: none;
+            border-radius: 8px; width: 32px; height: 32px; display: flex;
+            align-items: center; justify-content: center; cursor: pointer; font-size: 13px;
+        }
+
+        /* Tarjetas de Ruta / Días (Pantalla 3) */
+        .day-summary-card {
+            background: white; border-radius: 14px; padding: 16px; margin-bottom: 12px;
+            border: 1px solid var(--border-soft); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+        .day-summary-top { display: flex; justify-content: space-between; align-items: center; }
+        .day-num-circle {
+            width: 28px; height: 28px; border-radius: 50%; background: var(--primary);
+            color: white; font-size: 13px; font-weight: 700; display: inline-flex;
+            align-items: center; justify-content: center;
+        }
+        .day-status-pill {
+            display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+            border-radius: 999px; background: var(--success-soft); color: var(--success);
+            font-size: 12px; font-weight: 600;
+        }
+
+        /* ----- PANTALLA CUENTA (SCREEN 1) ----- */
+        #account-screen {
+            display: none; position: fixed; inset: 0; background: var(--bg-light);
+            z-index: 22; flex-direction: column; overflow-y: auto; padding-bottom: 86px;
+        }
+        .account-top-card {
+            background: white; padding: 34px 20px 24px;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .account-avatar {
+            width: 64px; height: 64px; border-radius: 50%; background: var(--primary);
+            color: white; font-size: 22px; font-weight: 700; display: flex;
+            align-items: center; justify-content: center; margin-bottom: 14px;
+        }
+        .account-name { font-size: 18px; font-weight: 700; color: var(--text-dark); margin: 0 0 8px 0; }
+        .account-role-pill {
+            padding: 4px 14px; border-radius: 999px; background: var(--primary-soft);
+            color: var(--navy); font-size: 12px; font-weight: 600;
+        }
+        .account-body { padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; max-width: 440px; width: 100%; margin: 0 auto; flex: 1; }
+        .contact-card {
+            background: white; border-radius: 14px; padding: 16px;
+            border: 1px solid var(--border-soft); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+        .contact-card-title {
+            font-size: 15px; font-weight: 700; color: var(--text-dark);
+            padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-soft);
+        }
+        .contact-row { display: flex; align-items: center; gap: 14px; padding: 8px 0; }
+        .contact-icon-box {
+            width: 38px; height: 38px; border-radius: 10px; background: var(--primary-soft);
+            color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+        }
+        .contact-value { flex: 1; font-size: 14px; color: var(--text-dark); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+        .contact-edit-btn {
+            background: transparent; border: none; color: var(--primary); font-size: 15px;
+            padding: 8px; cursor: pointer;
+        }
+
+        /* ----- BARRA DE NAVEGACIÓN INFERIOR ----- */
+        #bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+            background: #FFFFFF; border-top: 1px solid #E5E7EB;
+            display: flex; align-items: center; justify-content: space-around;
+            z-index: 25; padding-bottom: env(safe-area-inset-bottom);
+        }
+        .nav-item {
+            flex: 1; height: 100%; border: none; background: transparent;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 4px; color: #4B5563; font-size: 12px; font-weight: 500; cursor: pointer;
+        }
+        .nav-item i { font-size: 18px; }
+        .nav-item.active { color: var(--primary); font-weight: 700; }
 
         /* UTILIDADES */
         .flash-overlay { position: fixed; inset: 0; background: white; opacity: 0; pointer-events: none; z-index: 50; transition: opacity 0.1s; }
-        .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: #323232; color: white; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; z-index: 300; opacity: 0; transition: all 0.3s; display: flex; align-items: center; gap: 10px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(100px); background: #1F2937; color: white; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; z-index: 300; opacity: 0; transition: all 0.3s; display: flex; align-items: center; gap: 10px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-        .loading-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.9); display: none; align-items: center; justify-content: center; z-index: 400; flex-direction: column; gap: 20px; backdrop-filter: blur(5px); }
+        .loading-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.92); display: none; align-items: center; justify-content: center; z-index: 400; flex-direction: column; gap: 20px; backdrop-filter: blur(5px); }
         .loading-overlay.active { display: flex; }
-        .spinner { width: 40px; height: 40px; border: 3px solid #E8EAED; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
-        .loading-text { color: var(--primary); font-weight: 600; font-size: 14px; }
+        .spinner { width: 40px; height: 40px; border: 3px solid #E5E7EB; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        .loading-text { color: var(--navy); font-weight: 600; font-size: 14px; }
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <!-- PANTALLA 1: INICIO/LOGIN -->
+    <!-- PANTALLA 1: INICIO -->
     <div id="login-screen">
-        <!-- OVERLAY GLOBAL PARA MODO ENFOQUE (Dentro de login-screen para manejar z-index) -->
+        <!-- OVERLAY GLOBAL PARA MODO ENFOQUE -->
         <div id="global-overlay" onclick="app.closeScanner()"></div>
 
         <div class="login-header">
             <div class="brand">
-                <div class="brand-icon">
-                    <svg width="24" height="24" viewBox="0 0 100 100">
-                        <path d="M25 35 h12 l5 -8 h16 l5 8 h12 a8 8 0 0 1 8 8 v24 a8 8 0 0 1 -8 8 h-50 a8 8 0 0 1 -8 -8 v-24 a8 8 0 0 1 8 -8 z" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
-                        <circle cx="50" cy="52" r="14" fill="none" stroke="white" stroke-width="8"/>
-                    </svg>
-                </div>
+                <div class="brand-icon">Go!</div>
                 <div class="brand-text">
                     <h1>Manuales Cam</h1>
-                    <span>Registro Profesional</span>
+                    <span>Registro de Evidencias</span>
                 </div>
             </div>
             <div class="header-actions">
-                <button class="icon-btn" onclick="app.openHistory()" title="Historial de Registros Enviados">
-                    <i class="fas fa-list-ul"></i>
-                </button>
+                <span class="status-pill"><span class="status-pill-dot"></span> Disponible</span>
                 <button class="icon-btn" onclick="app.confirmReset()" title="Resetear App">
                     <i class="fas fa-trash-arrow-up"></i>
                 </button>
@@ -212,7 +451,12 @@
                 <!-- WRAPPER PARA ELEVAR EL ESCÁNER SOBRE EL OVERLAY -->
                 <div id="scanner-flex-wrapper">
                     <div id="code-input-container" onclick="app.handleInputClick(event)">
-                        <span id="code-display" style="font-size: 18px; font-weight: 600; color: #DADCE0; letter-spacing: 2px; position: relative; z-index: 1;">--------</span>
+                        <div id="code-display">
+                            <span class="code-pair pair-even"><span class="digit-empty">-</span><span class="digit-empty">-</span></span>
+                            <span class="code-pair pair-odd"><span class="digit-empty">-</span><span class="digit-empty">-</span></span>
+                            <span class="code-pair pair-even"><span class="digit-empty">-</span><span class="digit-empty">-</span></span>
+                            <span class="code-pair pair-odd"><span class="digit-empty">-</span><span class="digit-empty">-</span></span>
+                        </div>
                         
                         <!-- Elementos de la cámara (Ocultos por defecto) -->
                         <video id="mini-scanner-video" autoplay playsinline style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px;"></video>
@@ -225,10 +469,10 @@
                         <div id="scanner-overlay" style="display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.7); border-radius: 10px; color: white; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; letter-spacing: 3px; z-index: 5;"></div>
                     </div>
                     
-                    <button id="toggle-scanner-btn" class="icon-btn" onclick="app.toggleScanner(event)" style="flex-shrink: 0; background: var(--primary); color: white; border: none; box-shadow: 0 4px 10px rgba(15,60,136,0.2);">
+                    <button id="toggle-scanner-btn" class="icon-btn" onclick="app.toggleScanner(event)" style="flex-shrink: 0; background: var(--primary); color: white; border: none; box-shadow: 0 3px 8px rgba(11,99,206,0.22);">
                         <i class="fas fa-camera"></i>
                     </button>
-                    <button id="voice-input-btn" class="icon-btn" onclick="app.toggleVoiceInput(event)" title="Dictar código por voz" style="flex-shrink: 0; background: var(--primary); color: white; border: none; box-shadow: 0 4px 10px rgba(15,60,136,0.2);">
+                    <button id="voice-input-btn" class="icon-btn" onclick="app.toggleVoiceInput(event)" title="Dictar código por voz" style="flex-shrink: 0; background: var(--primary); color: white; border: none; box-shadow: 0 3px 8px rgba(11,99,206,0.22);">
                         <i class="fas fa-microphone"></i>
                     </button>
                 </div>
@@ -256,16 +500,17 @@
                 <div class="type-selector">
                     <button class="type-option active" onclick="app.selectType('Pedido', this)">Pedido</button>
                     <button class="type-option" onclick="app.selectType('Caso', this)">Caso</button>
+                    <button class="type-option rapid-option" onclick="app.selectType('Rapido', this)"><i class="fas fa-bolt"></i> RÁPIDO</button>
                 </div>
             </div>
 
-            <div class="input-group">
+            <div class="input-group" id="phrase-group">
                 <label>Comentario de Entrega</label>
                 <input type="text" id="custom-phrase" class="input-field" value="entregado correctamente" placeholder="Frase personalizada">
             </div>
 
-            <div style="display: flex; gap: 10px; margin-top: auto;">
-                <button class="primary-btn" style="background: #5F6368;" onclick="app.startSession(false)">
+            <div style="display: flex; gap: 10px; margin-top: 4px;">
+                <button class="primary-btn secondary-btn" onclick="app.startSession(false)">
                     <i class="fas fa-bolt"></i> Rápida (SD)
                 </button>
                 <button class="primary-btn" onclick="app.startSession(true)">
@@ -274,10 +519,10 @@
             </div>
         </div>
 
-        <div id="pending-sessions-list" style="max-width: 400px; margin: 20px auto 0; width: 100%; display: flex; flex-direction: column; gap: 10px;"></div>
+        <div id="pending-sessions-list" style="max-width: 440px; margin: 16px auto 0; width: 100%; display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
 
-    <!-- BOTÓN FLOTANTE DEL ESCÁNER (PULGAR DERECHO/CENTRO) -->
+    <!-- BOTÓN FLOTANTE DEL ESCÁNER -->
     <button id="floating-scan-btn" class="floating-scan-btn" onclick="app.executeScan()">
         <i class="fas fa-camera"></i> Escanear
     </button>
@@ -291,12 +536,19 @@
             <canvas id="canvas" style="display: none;"></canvas>
         </div>
 
+        <div class="doc-detected-badge" id="doc-badge">
+            <i class="fas fa-file-alt"></i> Documento detectado
+        </div>
+
         <div class="camera-header">
             <div class="camera-info">
                 <div class="type" id="camera-type-display">PEDIDO</div>
                 <div class="code" id="camera-code-display">--------</div>
             </div>
             <div class="camera-controls-top">
+                <button class="control-btn active" id="doc-btn" onclick="app.toggleDocMode()" title="Detector de Documentos">
+                    <i class="fas fa-file-alt"></i>
+                </button>
                 <button class="control-btn" id="hd-btn" onclick="app.toggleHD()" title="Alta definición">
                     <span style="font-size: 11px; font-weight: 800;">HD</span>
                 </button>
@@ -357,48 +609,113 @@
         </div>
     </div>
 
-    <!-- PANTALLA 4: HISTORIAL (ENVIADOS) -->
-    <div id="history-screen" style="display:none; position:fixed; inset:0; background:var(--bg-light); z-index:45; flex-direction:column;">
+    <!-- PANTALLA 4: RESUMEN / HISTORIAL (ENVIADOS) -->
+    <div id="history-screen" style="display:none; position:fixed; inset:0; background:var(--bg-light); z-index:22; flex-direction:column;">
         <div class="gallery-header">
             <div>
-                <h2>Historial</h2>
+                <h2 id="resumen-date-title">Resumen</h2>
                 <p>Registros enviados recientemente</p>
             </div>
-            <div style="display:flex; gap:10px;">
+            <div style="display:flex; gap:8px;">
                 <button class="icon-btn" onclick="app.selectDirectory(true)" title="Vincular Carpeta Local">
                     <i class="fas fa-folder-tree"></i>
                 </button>
                 <button class="icon-btn" onclick="app.copySelectedCodes()" title="Copiar Seleccionados">
                     <i class="fas fa-copy"></i>
                 </button>
-                <button class="icon-btn" onclick="app.closeHistory()">
-                    <i class="fas fa-times"></i>
-                </button>
             </div>
         </div>
-        <div class="gallery-content" id="history-list" style="padding-top: 5px;"></div>
+        <div class="resumen-tabs">
+            <button class="resumen-tab" id="resumen-tab-dias" onclick="app.switchResumenSubtab('dias')">
+                Días <span class="tab-count-badge" id="resumen-count-dias">0</span>
+            </button>
+            <button class="resumen-tab active" id="resumen-tab-ordenes" onclick="app.switchResumenSubtab('ordenes')">
+                Órdenes <span class="tab-count-badge" id="resumen-count-ordenes">0</span>
+            </button>
+        </div>
+        <div class="gallery-content" id="history-list" style="padding-top: 14px; padding-bottom: 86px;"></div>
     </div>
+
+    <!-- PANTALLA 5: CUENTA (PERFIL / AJUSTES) -->
+    <div id="account-screen">
+        <div class="account-top-card">
+            <div class="account-avatar" id="account-avatar-initials">MC</div>
+            <h2 class="account-name" id="account-display-name">Manuales Cam Pro</h2>
+            <span class="account-role-pill">Driver</span>
+        </div>
+
+        <div class="account-body">
+            <div class="contact-card">
+                <div class="contact-card-title">Datos de Contacto y Ajustes</div>
+                <div class="contact-row">
+                    <div class="contact-icon-box"><i class="fas fa-user"></i></div>
+                    <div class="contact-value" id="account-name-row">Manuales Cam Pro</div>
+                    <button class="contact-edit-btn" onclick="app.editAccountField('name')" title="Editar nombre"><i class="fas fa-pen"></i></button>
+                </div>
+                <div class="contact-row">
+                    <div class="contact-icon-box"><i class="fas fa-phone"></i></div>
+                    <div class="contact-value" id="account-phone-row">Sin teléfono</div>
+                    <button class="contact-edit-btn" onclick="app.editAccountField('phone')" title="Editar teléfono"><i class="fas fa-pen"></i></button>
+                </div>
+                <div class="contact-row">
+                    <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-value" id="account-email-row">Sin correo</div>
+                    <button class="contact-edit-btn" onclick="app.editAccountField('email')" title="Editar correo"><i class="fas fa-pen"></i></button>
+                </div>
+                <div class="contact-row">
+                    <div class="contact-icon-box"><i class="fas fa-folder-tree"></i></div>
+                    <div class="contact-value" id="account-folder-row">Carpeta local automática</div>
+                    <button class="contact-edit-btn" onclick="app.selectDirectory(true)" title="Vincular carpeta"><i class="fas fa-pen"></i></button>
+                </div>
+            </div>
+
+            <button class="primary-btn" style="width: 100%; padding: 15px; font-size: 15px;" onclick="app.confirmReset()">
+                Resetear Sesión y Pendientes
+            </button>
+
+            <div style="margin-top: auto; text-align: center; padding: 14px 0 4px; color: var(--text-secondary); font-size: 13px; line-height: 1.7;">
+                <div>Versión 3.0.9</div>
+                <div>@Móbil</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <nav id="bottom-nav">
+        <button class="nav-item active" id="nav-inicio" onclick="app.switchTab('inicio')">
+            <i class="fas fa-home"></i>
+            <span>Inicio</span>
+        </button>
+        <button class="nav-item" id="nav-resumen" onclick="app.switchTab('resumen')">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Resumen</span>
+        </button>
+        <button class="nav-item" id="nav-cuenta" onclick="app.switchTab('cuenta')">
+            <i class="far fa-user"></i>
+            <span>Cuenta</span>
+        </button>
+    </nav>
 
     <!-- MODAL DE FOTOS DEL HISTORIAL -->
     <div id="history-photo-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:60; flex-direction:column; backdrop-filter:blur(4px);">
         <div style="padding:20px; display:flex; justify-content:space-between; align-items:center; background:white; border-radius:0 0 16px 16px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
             <div>
-                <h3 id="modal-history-title" style="margin:0; color:var(--text-dark); font-size:18px;">Fotos</h3>
+                <h3 id="modal-history-title" style="margin:0; color:var(--navy); font-size:18px;">Fotos</h3>
                 <p id="modal-history-subtitle" style="margin:4px 0 0 0; font-size:12px; color:var(--text-secondary);"></p>
             </div>
-            <button onclick="app.closeHistoryModal()" class="icon-btn" style="background:#F0F4F8; border:none;"><i class="fas fa-times"></i></button>
+            <button onclick="app.closeHistoryModal()" class="icon-btn" style="background:var(--primary-soft); border:none;"><i class="fas fa-times"></i></button>
         </div>
         <div id="modal-history-grid" style="padding:20px; display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; overflow-y:auto; flex:1;"></div>
     </div>
 
-    <!-- INYECCIÓN: VISOR PANTALLA COMPLETA SWIPE -->
+    <!-- VISOR PANTALLA COMPLETA CON SWIPE Y PINCH-TO-ZOOM -->
     <div id="fullscreen-viewer" style="display:none; position:fixed; inset:0; background:#000; z-index:999; flex-direction:column;">
         <div style="padding: 30px 20px; display:flex; justify-content:space-between; align-items:center; z-index:1000; position:absolute; top:0; left:0; right:0; background:linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);">
             <div style="color:white; font-weight:bold; font-size:16px;" id="fs-counter">1/1</div>
             <button onclick="app.closeFullscreenViewer()" style="background:rgba(255,255,255,0.2); border:none; color:white; width:44px; height:44px; border-radius:50%; font-size:20px; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(5px);"><i class="fas fa-times"></i></button>
         </div>
         <div id="fs-touch-area" style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden; touch-action:none;">
-            <img id="fs-img" src="" style="max-width:100%; max-height:100%; object-fit:contain; transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);">
+            <img id="fs-img" src="" style="max-width:100%; max-height:100%; object-fit:contain; transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1); transform-origin: center center;">
         </div>
     </div>
 
@@ -429,6 +746,7 @@
                 
                 this.dirHandle = null;
                 this.session = { code: '', type: 'Pedido', phrase: 'entregado correctamente' };
+                this.editingHistoryId = null;
                 
                 // Scanner
                 this.scannerStream = null;
@@ -439,12 +757,31 @@
                 this.recognition = null;
                 this.isListening = false;
 
-                // Zoom & Swipe
+                // Document detector
+                this.docMode = 'auto';
+                this.documentDetected = false;
+                this.docCheckInterval = null;
+                this.docCanvas = null;
+
+                // Resumen subtab
+                this.resumenSubtab = 'ordenes';
+
+                // Zoom & Swipe (Camera & Fullscreen)
                 this.currentZoom = 1;
                 this.initialDistance = null;
                 this.fsUrls = [];
                 this.fsIndex = 0;
                 this.touchStartX = 0;
+                this.touchStartY = 0;
+                this.fsScale = 1;
+                this.fsInitialScale = 1;
+                this.fsInitialDist = null;
+                this.fsPanX = 0;
+                this.fsPanY = 0;
+                this.fsLastPanX = 0;
+                this.fsLastPanY = 0;
+                this.fsLastTap = 0;
+                this.fsPinched = false;
 
                 // Motor Sonido
                 this.audioCtx = null;
@@ -456,6 +793,7 @@
                 this.setupPWA();
                 await this.initDB();
                 this.loadInputsFromStorage();
+                this.loadAccountInfo();
                 this.setupZoomListeners();
                 this.setupSwipeListeners();
                 
@@ -472,7 +810,7 @@
                         const ctx = c.getContext('2d');
                         ctx.scale(size / 100, size / 100);
 
-                        ctx.fillStyle = '#0F3C88';
+                        ctx.fillStyle = '#0B63CE';
                         ctx.beginPath();
                         ctx.roundRect(0, 0, 100, 100, 22.5);
                         ctx.fill();
@@ -523,8 +861,8 @@
                         scope: window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1),
                         display: 'standalone',
                         orientation: 'portrait',
-                        background_color: '#F0F4F8',
-                        theme_color: '#0F3C88',
+                        background_color: '#F5F7FA',
+                        theme_color: '#0B63CE',
                         icons: [
                             { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
                             { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'maskable' },
@@ -538,6 +876,58 @@
                         manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
                     }
                 } catch (e) {}
+            }
+
+            // --- NAVEGACIÓN PRINCIPAL ---
+            switchTab(tab) {
+                this.playSound('click');
+                document.getElementById('nav-inicio').classList.toggle('active', tab === 'inicio');
+                document.getElementById('nav-resumen').classList.toggle('active', tab === 'resumen');
+                document.getElementById('nav-cuenta').classList.toggle('active', tab === 'cuenta');
+
+                if (tab === 'inicio') {
+                    document.getElementById('history-screen').style.display = 'none';
+                    document.getElementById('account-screen').style.display = 'none';
+                    document.getElementById('login-screen').style.display = 'flex';
+                    this.renderPendingSessions();
+                } else if (tab === 'resumen') {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('account-screen').style.display = 'none';
+                    this.openHistory();
+                } else if (tab === 'cuenta') {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('history-screen').style.display = 'none';
+                    document.getElementById('account-screen').style.display = 'flex';
+                    this.loadAccountInfo();
+                }
+            }
+
+            loadAccountInfo() {
+                const name = this.getStorage('account_name') || 'Manuales Cam Pro';
+                const phone = this.getStorage('account_phone') || '+51 999 999 999';
+                const email = this.getStorage('account_email') || 'driver@manualescam.pe';
+                const parts = name.trim().split(/\s+/);
+                const initials = parts.length >= 2
+                    ? (parts[0][0] + parts[1][0]).toUpperCase()
+                    : name.slice(0, 2).toUpperCase();
+
+                document.getElementById('account-avatar-initials').textContent = initials || 'MC';
+                document.getElementById('account-display-name').textContent = name;
+                document.getElementById('account-name-row').textContent = name;
+                document.getElementById('account-phone-row').textContent = phone;
+                document.getElementById('account-email-row').textContent = email;
+            }
+
+            editAccountField(field) {
+                this.playSound('click');
+                const labels = { name: 'Nombre completo', phone: 'Teléfono', email: 'Correo electrónico' };
+                const current = this.getStorage('account_' + field) || '';
+                const val = prompt(`Editar ${labels[field]}:`, current);
+                if (val !== null && val.trim() !== '') {
+                    this.setStorage('account_' + field, val.trim());
+                    this.loadAccountInfo();
+                    this.showToast('Datos actualizados');
+                }
             }
 
             // --- AUDIO Y VIBRACIÓN (HAPTICS) ---
@@ -561,7 +951,6 @@
                             output[i] = Math.random() * 2 - 1;
                         }
 
-                        // Apertura del obturador
                         const noise1 = this.audioCtx.createBufferSource();
                         noise1.buffer = noiseBuffer;
                         const filter1 = this.audioCtx.createBiquadFilter();
@@ -578,7 +967,6 @@
                         noise1.start(now);
                         noise1.stop(now + 0.035);
 
-                        // Golpe mecánico sutil
                         const thudOsc = this.audioCtx.createOscillator();
                         const thudGain = this.audioCtx.createGain();
                         thudOsc.type = 'triangle';
@@ -591,7 +979,6 @@
                         thudOsc.start(now);
                         thudOsc.stop(now + 0.032);
 
-                        // Cierre del obturador
                         const noise2 = this.audioCtx.createBufferSource();
                         noise2.buffer = noiseBuffer;
                         const filter2 = this.audioCtx.createBiquadFilter();
@@ -668,7 +1055,11 @@
                 this.session.code = '';
                 this.updateCodeDisplay();
                 document.getElementById('custom-phrase').value = phrase;
-                this.selectType(type, Array.from(document.querySelectorAll('.type-option')).find(btn => btn.textContent === type));
+                const matchedBtn = Array.from(document.querySelectorAll('.type-option')).find(btn => {
+                    if (type === 'Rapido') return btn.classList.contains('rapid-option');
+                    return btn.textContent.trim() === type;
+                });
+                this.selectType(type, matchedBtn || document.querySelector('.type-option'));
             }
 
             // --- TECLADO NUMÉRICO INTEGRADO ---
@@ -708,8 +1099,19 @@
 
             updateCodeDisplay() {
                 const display = document.getElementById('code-display');
-                display.textContent = this.session.code || '--------';
-                display.style.color = this.session.code ? 'var(--text-dark)' : '#DADCE0';
+                const code = this.session.code || '';
+                let html = '';
+                for (let p = 0; p < 4; p++) {
+                    const d1 = code[p * 2];
+                    const d2 = code[p * 2 + 1];
+                    const hasAny = d1 !== undefined || d2 !== undefined;
+                    const pairClass = (p % 2 === 0) ? 'pair-even' : 'pair-odd';
+                    const filledClass = hasAny ? 'pair-filled' : '';
+                    const c1 = d1 !== undefined ? d1 : '<span class="digit-empty">-</span>';
+                    const c2 = d2 !== undefined ? d2 : '<span class="digit-empty">-</span>';
+                    html += `<span class="code-pair ${pairClass} ${filledClass}">${c1}${c2}</span>`;
+                }
+                display.innerHTML = html;
             }
 
             // --- ENTRADA POR VOZ (8 DÍGITOS) ---
@@ -999,14 +1401,11 @@
                 const frozenImg = document.getElementById('scanner-frozen-img');
                 const flash = document.getElementById('scanner-flash');
                 const overlay = document.getElementById('scanner-overlay');
-                const floatBtn = document.getElementById('floating-scan-btn');
 
-                // Efecto Flash
                 flash.style.display = 'block';
                 flash.style.opacity = '1';
                 setTimeout(() => { flash.style.opacity = '0'; setTimeout(()=>flash.style.display='none', 100); }, 50);
 
-                // Congelar Imagen
                 const canvas = document.createElement('canvas');
                 canvas.width = video.videoWidth;
                 canvas.height = video.videoHeight;
@@ -1020,7 +1419,6 @@
                 overlay.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
                 overlay.style.display = 'flex';
 
-                // Procesar OCR sobre la imagen congelada
                 if ('TextDetector' in window) {
                     try {
                         const detector = new TextDetector();
@@ -1086,7 +1484,6 @@
 
             handleScanFail() {
                 this.showToast('No se detectaron 8 dígitos', 'error');
-                // Descongelar y restaurar
                 document.getElementById('scanner-frozen-img').style.display = 'none';
                 document.getElementById('mini-scanner-video').style.display = 'block';
                 document.getElementById('scanner-overlay').style.display = 'none';
@@ -1119,7 +1516,7 @@
                 document.getElementById('scanner-frozen-img').style.display = 'none';
                 document.getElementById('scanner-overlay').style.display = 'none';
                 document.getElementById('scanner-guide').style.display = 'none';
-                document.getElementById('code-display').style.display = 'block';
+                document.getElementById('code-display').style.display = 'flex';
                 
                 const toggleBtn = document.getElementById('toggle-scanner-btn');
                 toggleBtn.innerHTML = '<i class="fas fa-camera"></i>';
@@ -1188,35 +1585,58 @@
                 } catch (err) {}
             }
 
-            // --- SESIONES PENDIENTES ---
+            // --- RECUPERACIÓN ANTE CIERRE ACCIDENTAL / BATERÍA Y SESIONES PENDIENTES ---
             async checkAndRestorePendingSession() {
                 try {
-                    const tx = this.db.transaction(['photos'], 'readonly');
-                    const store = tx.objectStore('photos');
-                    const countReq = store.count();
-                    
-                    countReq.onsuccess = () => {
-                        if (countReq.result > 0) {
-                            this.session.code = this.getStorage('session_code') || '';
-                            this.session.type = this.getStorage('session_type') || 'Pedido';
-                            this.session.phrase = this.getStorage('session_phrase') || 'entregado correctamente';
-                            
-                            this.showLoading(true, "Restaurando captura en curso...");
-                            
-                            const getAllReq = store.getAll();
-                            getAllReq.onsuccess = async () => {
-                                this.photos = getAllReq.result.map(item => ({
-                                    id: item.id, blob: item.blob, url: URL.createObjectURL(item.blob), isProcessing: false
-                                }));
-                                this.showLoading(false);
-                                this.goToGallery();
-                            };
+                    const tx = this.db.transaction(['photos', 'pending_sessions'], 'readwrite');
+                    const photoStore = tx.objectStore('photos');
+                    const pendingStore = tx.objectStore('pending_sessions');
+                    const getAllReq = photoStore.getAll();
+
+                    getAllReq.onsuccess = () => {
+                        const items = getAllReq.result || [];
+                        if (items.length > 0) {
+                            const recoveredCode = this.getStorage('session_code') || 'SinCódigo';
+                            const recoveredType = this.getStorage('session_type') || 'Pedido';
+                            const recoveredPhrase = this.getStorage('session_phrase') || 'entregado correctamente';
+                            const blobs = items.filter(i => i.blob).map(i => i.blob);
+
+                            if (blobs.length > 0) {
+                                const pendingReq = pendingStore.getAll();
+                                pendingReq.onsuccess = () => {
+                                    const existing = (pendingReq.result || []).find(s => s.code === recoveredCode);
+                                    if (existing) {
+                                        existing.photos = existing.photos.concat(blobs);
+                                        existing.date = Date.now();
+                                        pendingStore.put(existing);
+                                    } else {
+                                        pendingStore.add({
+                                            id: Date.now().toString(),
+                                            code: recoveredCode,
+                                            type: recoveredType,
+                                            phrase: recoveredPhrase,
+                                            photos: blobs,
+                                            date: Date.now()
+                                        });
+                                    }
+                                    photoStore.clear();
+                                    this.removeStorage('session_code');
+                                    this.removeStorage('session_type');
+                                    this.removeStorage('session_phrase');
+                                    this.removeStorage('session_editing_id');
+                                    this.renderPendingSessions();
+                                    this.showToast('Sesión anterior minimizada en pendientes');
+                                };
+                            } else {
+                                photoStore.clear();
+                            }
                         }
                     };
                 } catch (e) {}
             }
 
             renderPendingSessions() {
+                if (!this.db) return;
                 const tx = this.db.transaction('pending_sessions', 'readonly');
                 const req = tx.objectStore('pending_sessions').getAll();
                 req.onsuccess = () => {
@@ -1228,16 +1648,17 @@
                         return;
                     }
 
-                    let html = `<label style="font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 5px;">Sesiones Pendientes (${sessions.length}/5)</label>`;
+                    let html = `<label style="font-size: 12px; font-weight: 700; color: var(--navy); text-transform: uppercase; margin: 4px 0;">Sesiones para continuar (${sessions.length}/5)</label>`;
                     
                     sessions.forEach(s => {
+                        const typeLabel = s.type === 'Rapido' ? '⚡ RÁPIDO' : s.type;
                         html += `
-                            <div class="history-card" onclick="app.resumePendingSession('${s.id}')" style="position: relative; overflow: hidden; border-left: 4px solid var(--primary);">
+                            <div class="history-card" onclick="app.resumePendingSession('${s.id}')" style="position: relative; overflow: hidden; border-left: 4px solid var(--primary); margin-bottom: 6px;">
                                 <div style="flex: 1;">
-                                    <strong>${s.type} ${s.code}</strong>
-                                    <small>${s.photos.length} foto(s) • ${new Date(s.date).toLocaleString('es-PE', { hour:'2-digit', minute:'2-digit' })}</small>
+                                    <strong>${typeLabel} ${s.code}</strong>
+                                    <small>${s.photos.length} foto(s) • Pausado ${new Date(s.date).toLocaleString('es-PE', { hour:'2-digit', minute:'2-digit' })}</small>
                                 </div>
-                                <button onclick="app.deletePendingSession('${s.id}', event)" style="background: var(--danger); color: white; border: none; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(217,48,37,0.3);">
+                                <button onclick="app.deletePendingSession('${s.id}', event)" style="background: var(--danger-soft); color: var(--danger); border: none; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
                                     <i class="fas fa-times"></i>
                                 </button>
                             </div>
@@ -1302,6 +1723,7 @@
                     this.session.code = sessionData.code;
                     this.session.type = sessionData.type;
                     this.session.phrase = sessionData.phrase;
+                    this.editingHistoryId = null;
                     this.setStorage('session_code', this.session.code);
                     this.setStorage('session_type', this.session.type);
                     this.setStorage('session_phrase', this.session.phrase);
@@ -1309,6 +1731,13 @@
                     photoStore.clear();
                     this.photos = [];
                     
+                    if (!sessionData.photos || sessionData.photos.length === 0) {
+                        pendingStore.delete(id);
+                        this.showLoading(false);
+                        this.openCameraView();
+                        return;
+                    }
+
                     let addedCount = 0;
                     sessionData.photos.forEach(blob => {
                         const addReq = photoStore.add({ blob });
@@ -1373,6 +1802,8 @@
                 this.setStorage('lastPhrase', document.getElementById('custom-phrase').value);
 
                 this.session.phrase = document.getElementById('custom-phrase').value;
+                this.editingHistoryId = null;
+                this.removeStorage('session_editing_id');
                 this.setStorage('session_code', this.session.code);
                 this.setStorage('session_type', this.session.type);
                 this.setStorage('session_phrase', this.session.phrase);
@@ -1392,9 +1823,13 @@
                 this.session.type = type;
                 document.querySelectorAll('.type-option').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
+                const phraseGroup = document.getElementById('phrase-group');
+                if (phraseGroup) {
+                    phraseGroup.style.display = type === 'Rapido' ? 'none' : 'block';
+                }
             }
 
-            // --- ZOOM TÁCTIL (Pinch-to-zoom) ---
+            // --- ZOOM TÁCTIL EN CÁMARA (Pinch-to-zoom) ---
             setupZoomListeners() {
                 const preview = document.getElementById('camera-preview');
                 preview.addEventListener('touchstart', (e) => {
@@ -1429,18 +1864,83 @@
                 }, { passive: false });
             }
 
-            // --- VISOR PANTALLA COMPLETA SWIPE ---
+            // --- VISOR PANTALLA COMPLETA CON SWIPE Y ZOOM TÁCTIL ---
             setupSwipeListeners() {
                 const touchArea = document.getElementById('fs-touch-area');
+                const img = document.getElementById('fs-img');
+
+                const applyTransform = (animate = false) => {
+                    img.style.transition = animate ? 'transform 0.2s cubic-bezier(0.25, 1, 0.5, 1)' : 'none';
+                    img.style.transform = `translate(${this.fsPanX}px, ${this.fsPanY}px) scale(${this.fsScale})`;
+                };
+
                 touchArea.addEventListener('touchstart', e => {
-                    this.touchStartX = e.changedTouches[0].screenX;
-                }, { passive: true });
+                    if (e.touches.length === 2) {
+                        this.fsPinched = true;
+                        this.fsInitialDist = Math.hypot(
+                            e.touches[0].pageX - e.touches[1].pageX,
+                            e.touches[0].pageY - e.touches[1].pageY
+                        );
+                        this.fsInitialScale = this.fsScale;
+                    } else if (e.touches.length === 1) {
+                        this.fsPinched = false;
+                        this.touchStartX = e.touches[0].clientX;
+                        this.touchStartY = e.touches[0].clientY;
+                        this.fsLastPanX = this.fsPanX;
+                        this.fsLastPanY = this.fsPanY;
+
+                        const now = Date.now();
+                        if (now - this.fsLastTap < 280) {
+                            e.preventDefault();
+                            if (this.fsScale > 1.1) {
+                                this.fsScale = 1;
+                                this.fsPanX = 0;
+                                this.fsPanY = 0;
+                            } else {
+                                this.fsScale = 2.5;
+                            }
+                            applyTransform(true);
+                        }
+                        this.fsLastTap = now;
+                    }
+                }, { passive: false });
+
+                touchArea.addEventListener('touchmove', e => {
+                    if (e.touches.length === 2 && this.fsInitialDist) {
+                        e.preventDefault();
+                        const dist = Math.hypot(
+                            e.touches[0].pageX - e.touches[1].pageX,
+                            e.touches[0].pageY - e.touches[1].pageY
+                        );
+                        this.fsScale = Math.max(1, Math.min(4, this.fsInitialScale * (dist / this.fsInitialDist)));
+                        if (this.fsScale <= 1.02) {
+                            this.fsScale = 1;
+                            this.fsPanX = 0;
+                            this.fsPanY = 0;
+                        }
+                        applyTransform(false);
+                    } else if (e.touches.length === 1 && this.fsScale > 1.02) {
+                        e.preventDefault();
+                        const dx = e.touches[0].clientX - this.touchStartX;
+                        const dy = e.touches[0].clientY - this.touchStartY;
+                        const maxPanX = ((this.fsScale - 1) * touchArea.clientWidth) / 2;
+                        const maxPanY = ((this.fsScale - 1) * touchArea.clientHeight) / 2;
+                        this.fsPanX = Math.max(-maxPanX, Math.min(maxPanX, this.fsLastPanX + dx));
+                        this.fsPanY = Math.max(-maxPanY, Math.min(maxPanY, this.fsLastPanY + dy));
+                        applyTransform(false);
+                    }
+                }, { passive: false });
 
                 touchArea.addEventListener('touchend', e => {
-                    const touchEndX = e.changedTouches[0].screenX;
-                    const deltaX = this.touchStartX - touchEndX;
-                    if (deltaX > 50) this.nextFullscreen();
-                    else if (deltaX < -50) this.prevFullscreen();
+                    if (e.touches.length === 0) {
+                        this.fsInitialDist = null;
+                        if (!this.fsPinched && this.fsScale <= 1.05 && e.changedTouches.length === 1) {
+                            const touchEndX = e.changedTouches[0].clientX;
+                            const deltaX = this.touchStartX - touchEndX;
+                            if (deltaX > 50) this.nextFullscreen();
+                            else if (deltaX < -50) this.prevFullscreen();
+                        }
+                    }
                 }, { passive: true });
             }
 
@@ -1451,6 +1951,9 @@
                 }
                 
                 this.fsIndex = index;
+                this.fsScale = 1;
+                this.fsPanX = 0;
+                this.fsPanY = 0;
                 document.getElementById('fullscreen-viewer').style.display = 'flex';
                 this.updateFullscreenImg();
             }
@@ -1458,10 +1961,14 @@
             updateFullscreenImg() {
                 const img = document.getElementById('fs-img');
                 const counter = document.getElementById('fs-counter');
-                img.style.transform = 'scale(0.95)';
+                this.fsScale = 1;
+                this.fsPanX = 0;
+                this.fsPanY = 0;
+                img.style.transition = 'transform 0.2s cubic-bezier(0.25, 1, 0.5, 1)';
+                img.style.transform = 'translate(0px, 0px) scale(0.95)';
                 setTimeout(() => {
                     img.src = this.fsUrls[this.fsIndex];
-                    img.style.transform = 'scale(1)';
+                    img.style.transform = 'translate(0px, 0px) scale(1)';
                 }, 50);
                 counter.textContent = `${this.fsIndex + 1} / ${this.fsUrls.length}`;
             }
@@ -1484,18 +1991,248 @@
 
             closeFullscreenViewer() {
                 this.playSound('click');
+                this.fsScale = 1;
+                this.fsPanX = 0;
+                this.fsPanY = 0;
                 document.getElementById('fullscreen-viewer').style.display = 'none';
                 document.getElementById('fs-img').src = '';
+            }
+
+            // --- DETECTOR Y OPTIMIZADOR DE DOCUMENTOS ---
+            toggleDocMode() {
+                this.playSound('click');
+                const btn = document.getElementById('doc-btn');
+                if (this.docMode === 'auto') {
+                    this.docMode = 'on';
+                    btn.classList.add('active');
+                    btn.style.background = 'var(--success)';
+                    this.showToast('Modo Documento: Activado siempre');
+                } else if (this.docMode === 'on') {
+                    this.docMode = 'off';
+                    btn.classList.remove('active');
+                    btn.style.background = '';
+                    this.documentDetected = false;
+                    this.showToast('Detector de Documentos: Desactivado');
+                } else {
+                    this.docMode = 'auto';
+                    btn.classList.add('active');
+                    btn.style.background = '';
+                    this.showToast('Detector de Documentos: Automático');
+                }
+                this.updateDocBadge();
+            }
+
+            updateDocBadge() {
+                const badge = document.getElementById('doc-badge');
+                if (!badge) return;
+                const active = this.docMode === 'on' || (this.docMode === 'auto' && this.documentDetected);
+                if (this.docMode === 'on') {
+                    badge.innerHTML = '<i class="fas fa-file-alt"></i> Modo documento activo';
+                } else {
+                    badge.innerHTML = '<i class="fas fa-file-alt"></i> Documento detectado';
+                }
+                badge.style.display = active ? 'flex' : 'none';
+            }
+
+            startDocDetector() {
+                this.stopDocDetector();
+                if (!this.docCanvas) {
+                    this.docCanvas = document.createElement('canvas');
+                    this.docCanvas.width = 96;
+                    this.docCanvas.height = 128;
+                }
+                this.docCheckInterval = setInterval(() => {
+                    if (this.docMode !== 'auto') return;
+                    const video = document.getElementById('video');
+                    if (!video || video.readyState < 2 || !video.videoWidth) return;
+
+                    const dCtx = this.docCanvas.getContext('2d', { willReadFrequently: true });
+                    const vw = video.videoWidth;
+                    const vh = video.videoHeight;
+                    const sx = vw * 0.175;
+                    const sy = vh * 0.175;
+                    const sw = vw * 0.65;
+                    const sh = vh * 0.65;
+                    dCtx.drawImage(video, sx, sy, sw, sh, 0, 0, 96, 128);
+
+                    const data = dCtx.getImageData(0, 0, 96, 128).data;
+                    let paperPixels = 0;
+                    let textEdges = 0;
+                    const total = 96 * 128;
+                    let prevLum = 0;
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i], g = data[i + 1], b = data[i + 2];
+                        const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+                        const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
+                        const lum = (r * 77 + g * 150 + b * 29) >> 8;
+
+                        if (lum > 148 && (maxC - minC) < 42) {
+                            paperPixels++;
+                        }
+                        if (i > 0 && Math.abs(lum - prevLum) > 22 && (lum > 135 || prevLum > 135)) {
+                            textEdges++;
+                        }
+                        prevLum = lum;
+                    }
+
+                    const paperRatio = paperPixels / total;
+                    const edgeRatio = textEdges / total;
+                    const detected = paperRatio > 0.34 && edgeRatio > 0.014;
+                    if (detected !== this.documentDetected) {
+                        this.documentDetected = detected;
+                        this.updateDocBadge();
+                    }
+                }, 450);
+            }
+
+            stopDocDetector() {
+                if (this.docCheckInterval) {
+                    clearInterval(this.docCheckInterval);
+                    this.docCheckInterval = null;
+                }
+                this.documentDetected = false;
+                this.updateDocBadge();
+            }
+
+            enhanceDocumentCanvas(ctx, w, h) {
+                try {
+                    const gw = 48;
+                    const gh = Math.max(32, Math.round((48 * h) / w));
+                    const bgCanvas = document.createElement('canvas');
+                    bgCanvas.width = gw;
+                    bgCanvas.height = gh;
+                    const bgCtx = bgCanvas.getContext('2d', { willReadFrequently: true });
+                    bgCtx.drawImage(ctx.canvas, 0, 0, gw, gh);
+                    const bgRaw = bgCtx.getImageData(0, 0, gw, gh).data;
+
+                    // Estimar fondo blanco local mediante filtro máximo 3x3 (2 pasadas)
+                    let bgGrid = new Uint8Array(gw * gh * 3);
+                    for (let i = 0, j = 0; i < bgRaw.length; i += 4, j += 3) {
+                        bgGrid[j] = bgRaw[i];
+                        bgGrid[j + 1] = bgRaw[i + 1];
+                        bgGrid[j + 2] = bgRaw[i + 2];
+                    }
+                    for (let pass = 0; pass < 2; pass++) {
+                        const nextGrid = new Uint8Array(gw * gh * 3);
+                        for (let y = 0; y < gh; y++) {
+                            for (let x = 0; x < gw; x++) {
+                                let mr = 0, mg = 0, mb = 0;
+                                for (let dy = -1; dy <= 1; dy++) {
+                                    const yy = Math.min(gh - 1, Math.max(0, y + dy));
+                                    for (let dx = -1; dx <= 1; dx++) {
+                                        const xx = Math.min(gw - 1, Math.max(0, x + dx));
+                                        const idx = (yy * gw + xx) * 3;
+                                        if (bgGrid[idx] > mr) mr = bgGrid[idx];
+                                        if (bgGrid[idx + 1] > mg) mg = bgGrid[idx + 1];
+                                        if (bgGrid[idx + 2] > mb) mb = bgGrid[idx + 2];
+                                    }
+                                }
+                                const outIdx = (y * gw + x) * 3;
+                                nextGrid[outIdx] = mr;
+                                nextGrid[outIdx + 1] = mg;
+                                nextGrid[outIdx + 2] = mb;
+                            }
+                        }
+                        bgGrid = nextGrid;
+                    }
+
+                    const imgData = ctx.getImageData(0, 0, w, h);
+                    const d = imgData.data;
+
+                    // Normalización adaptativa al blanco del papel y contraste para letras
+                    for (let y = 0; y < h; y++) {
+                        const gy = (y * (gh - 1)) / Math.max(1, h - 1);
+                        const y0 = gy | 0;
+                        const y1 = Math.min(gh - 1, y0 + 1);
+                        const fy = gy - y0;
+
+                        for (let x = 0; x < w; x++) {
+                            const gx = (x * (gw - 1)) / Math.max(1, w - 1);
+                            const x0 = gx | 0;
+                            const x1 = Math.min(gw - 1, x0 + 1);
+                            const fx = gx - x0;
+
+                            const i00 = (y0 * gw + x0) * 3;
+                            const i10 = (y0 * gw + x1) * 3;
+                            const i01 = (y1 * gw + x0) * 3;
+                            const i11 = (y1 * gw + x1) * 3;
+
+                            const w00 = (1 - fx) * (1 - fy);
+                            const w10 = fx * (1 - fy);
+                            const w01 = (1 - fx) * fy;
+                            const w11 = fx * fy;
+
+                            const bgR = Math.max(90, bgGrid[i00] * w00 + bgGrid[i10] * w10 + bgGrid[i01] * w01 + bgGrid[i11] * w11);
+                            const bgG = Math.max(90, bgGrid[i00 + 1] * w00 + bgGrid[i10 + 1] * w10 + bgGrid[i01 + 1] * w01 + bgGrid[i11 + 1] * w11);
+                            const bgB = Math.max(90, bgGrid[i00 + 2] * w00 + bgGrid[i10 + 2] * w10 + bgGrid[i01 + 2] * w01 + bgGrid[i11 + 2] * w11);
+
+                            const p = (y * w + x) * 4;
+                            let r = (d[p] * 255) / bgR;
+                            let g = (d[p + 1] * 255) / bgG;
+                            let b = (d[p + 2] * 255) / bgB;
+
+                            if (r > 255) r = 255;
+                            if (g > 255) g = 255;
+                            if (b > 255) b = 255;
+
+                            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                            if (lum > 202) {
+                                const boost = (lum - 202) / 53;
+                                r = r + (255 - r) * Math.min(1, boost * 1.15);
+                                g = g + (255 - g) * Math.min(1, boost * 1.15);
+                                b = b + (255 - b) * Math.min(1, boost * 1.15);
+                            } else if (lum < 175) {
+                                const darkFactor = 0.72 + (lum / 175) * 0.24;
+                                r *= darkFactor;
+                                g *= darkFactor;
+                                b *= darkFactor;
+                            }
+
+                            d[p] = r;
+                            d[p + 1] = g;
+                            d[p + 2] = b;
+                        }
+                    }
+
+                    // Enfoque ligero (Unsharp 3x3) usando búfer de 2 filas para nitidez en letras
+                    const rowBytes = w * 4;
+                    let prevRow = new Uint8ClampedArray(d.subarray(0, rowBytes));
+                    let currRow = new Uint8ClampedArray(d.subarray(rowBytes, rowBytes * 2));
+
+                    for (let y = 1; y < h - 1; y++) {
+                        const rowOffset = y * rowBytes;
+                        const nextOffset = rowOffset + rowBytes;
+                        for (let x = 1; x < w - 1; x++) {
+                            const c = x * 4;
+                            const p = rowOffset + c;
+                            for (let ch = 0; ch < 3; ch++) {
+                                const center = currRow[c + ch];
+                                const neighbors = prevRow[c + ch] + d[nextOffset + c + ch] + currRow[c - 4 + ch] + currRow[c + 4 + ch];
+                                const sharp = (center * 2.4) - (neighbors * 0.35);
+                                d[p + ch] = sharp < 0 ? 0 : (sharp > 255 ? 255 : sharp);
+                            }
+                        }
+                        prevRow.set(currRow);
+                        if (y + 1 < h - 1) {
+                            currRow.set(d.subarray(nextOffset, nextOffset + rowBytes));
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                } catch (e) {}
             }
 
             // --- CÁMARA ---
             async openCameraView() {
                 document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('history-screen').style.display = 'none';
+                document.getElementById('account-screen').style.display = 'none';
                 document.getElementById('gallery-screen').style.display = 'none';
                 document.getElementById('camera-app').style.display = 'block';
 
                 document.getElementById('camera-code-display').textContent = this.session.code;
-                document.getElementById('camera-type-display').textContent = this.session.type;
+                document.getElementById('camera-type-display').textContent = this.session.type === 'Rapido' ? '⚡ RÁPIDO' : this.session.type;
                 
                 this.updateCameraUI();
                 await this.initCamera();
@@ -1519,6 +2256,7 @@
                     if (track.getCapabilities().torch && this.flashMode === 'torch') {
                         track.applyConstraints({ advanced: [{ torch: true }] }).catch(()=>{});
                     }
+                    this.startDocDetector();
                 } catch (e) {
                     this.playSound('error');
                     this.showToast('Error de cámara', 'error');
@@ -1565,17 +2303,23 @@
                 
                 canvas.width = video.videoWidth;
                 canvas.height = video.videoHeight;
-                const ctx = canvas.getContext('2d');
+                const ctx = canvas.getContext('2d', { willReadFrequently: true });
                 
                 if (this.facingMode === 'user') { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
                 
-                ctx.filter = 'saturate(115%) contrast(105%)';
+                const useDocEnhance = this.docMode === 'on' || (this.docMode === 'auto' && this.documentDetected);
+                if (!useDocEnhance) {
+                    ctx.filter = 'saturate(115%) contrast(105%)';
+                }
                 ctx.imageSmoothingEnabled = true;
                 ctx.imageSmoothingQuality = 'high';
                 
                 ctx.drawImage(video, 0, 0);
-                
                 ctx.filter = 'none';
+
+                if (useDocEnhance) {
+                    this.enhanceDocumentCanvas(ctx, canvas.width, canvas.height);
+                }
                 
                 this.drawWatermark(ctx, canvas.width, canvas.height);
                 
@@ -1593,7 +2337,6 @@
                 canvas.toBlob(async (blob) => {
                     const tempUrl = URL.createObjectURL(blob);
                     
-                    // Actualizar el objeto temporal con la imagen real
                     const photoIndex = this.photos.findIndex(p => p.id === tempId);
                     if (photoIndex !== -1) {
                         this.photos[photoIndex].blob = blob;
@@ -1631,13 +2374,32 @@
 
             drawWatermark(ctx, width, height) {
                 const now = new Date();
-                const text1 = `${this.session.type.toUpperCase()} ${this.session.code}`;
-                const text2 = `${now.toLocaleDateString('es-PE')} ${now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })}`;
-                
                 const baseSize = Math.min(width, height);
                 const sizeL = Math.max(16, Math.floor(baseSize * 0.025));
                 const sizeS = Math.max(12, Math.floor(baseSize * 0.018));
                 const pad = Math.floor(baseSize * 0.025);
+
+                if (this.session.type === 'Rapido') {
+                    const textOnly = `${this.session.code}`;
+                    ctx.font = `bold ${sizeL}px sans-serif`;
+                    const w = ctx.measureText(textOnly).width;
+                    const bgW = w + (pad * 1.4);
+                    const bgH = (sizeL * 1.4) + (pad * 0.4);
+                    const bgX = pad - (pad * 0.5);
+                    const bgY = height - pad - bgH + (pad * 0.25);
+
+                    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                    ctx.beginPath(); ctx.roundRect(bgX, bgY, bgW, bgH, 8); ctx.fill();
+
+                    ctx.fillStyle = '#FFF';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'bottom';
+                    ctx.fillText(textOnly, pad, height - pad);
+                    return;
+                }
+
+                const text1 = `${this.session.type.toUpperCase()} ${this.session.code}`;
+                const text2 = `${now.toLocaleDateString('es-PE')} ${now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })}`;
                 
                 ctx.font = `bold ${sizeL}px sans-serif`;
                 const w1 = ctx.measureText(text1).width;
@@ -1684,14 +2446,20 @@
             // --- GALERÍA Y COMPARTIR ---
             goToGallery() {
                 this.playSound('click');
+                this.stopDocDetector();
                 if (this.stream) this.stream.getTracks().forEach(t => t.stop());
                 
                 document.getElementById('camera-app').style.display = 'none';
                 document.getElementById('gallery-screen').style.display = 'flex';
-                document.getElementById('gallery-subtitle').textContent = `${this.photos.length} foto(s) del ${this.session.type} ${this.session.code}`;
+                const labelType = this.session.type === 'Rapido' ? 'Rápido' : this.session.type;
+                document.getElementById('gallery-subtitle').textContent = `${this.photos.length} foto(s) del ${labelType} ${this.session.code}`;
                 
                 const msgField = document.getElementById('review-message');
-                msgField.value = `${this.session.type} manual ${this.session.phrase}\n${this.session.code}`;
+                if (this.session.type === 'Rapido') {
+                    msgField.value = `${this.session.code}`;
+                } else {
+                    msgField.value = `${this.session.type} manual ${this.session.phrase}\n${this.session.code}`;
+                }
                 
                 this.renderGalleryGrid();
             }
@@ -1742,15 +2510,16 @@
                     this.showToast('Sesión pausada en pantalla principal');
                 }
 
+                this.editingHistoryId = null;
+                this.removeStorage('session_editing_id');
                 this.removeStorage('session_code');
                 this.removeStorage('session_type');
                 this.removeStorage('session_phrase');
 
                 document.getElementById('gallery-screen').style.display = 'none';
-                document.getElementById('login-screen').style.display = 'flex';
                 this.session.code = '';
                 this.updateCodeDisplay();
-                this.renderPendingSessions();
+                this.switchTab('inicio');
             }
 
             async executeShare() {
@@ -1782,19 +2551,32 @@
                 }
             }
 
-            // --- HISTORIAL Y REINICIO ---
+            // --- HISTORIAL / RESUMEN Y EDICIÓN ---
             async finalizeAndReset() {
-                const record = {
-                    code: this.session.code,
-                    type: this.session.type,
-                    date: new Date().toISOString(),
-                    photoCount: this.photos.length
-                };
-                const txHistory = this.db.transaction('history', 'readwrite');
-                txHistory.objectStore('history').add(record);
+                if (this.session.type !== 'Rapido') {
+                    const blobs = this.photos.filter(p => p.blob).map(p => p.blob);
+                    const record = {
+                        code: this.session.code,
+                        type: this.session.type,
+                        phrase: this.session.phrase,
+                        date: new Date().toISOString(),
+                        photoCount: blobs.length,
+                        photos: blobs
+                    };
+                    const txHistory = this.db.transaction('history', 'readwrite');
+                    const histStore = txHistory.objectStore('history');
+                    if (this.editingHistoryId !== null && this.editingHistoryId !== undefined) {
+                        record.id = this.editingHistoryId;
+                        histStore.put(record);
+                    } else {
+                        histStore.add(record);
+                    }
+                }
 
                 await this.clearDB();
                 
+                this.editingHistoryId = null;
+                this.removeStorage('session_editing_id');
                 this.removeStorage('session_code');
                 this.removeStorage('session_type');
                 this.removeStorage('session_phrase');
@@ -1819,35 +2601,97 @@
                     this.showToast("Envío exitoso", "success");
                     
                     document.getElementById('gallery-screen').style.display = 'none';
-                    document.getElementById('login-screen').style.display = 'flex';
-                    
-                    this.renderPendingSessions();
-                    
                     this.session.code = '';
                     this.updateCodeDisplay();
+                    this.switchTab('inicio');
                 }, 800);
             }
 
-            openHistory() {
+            switchResumenSubtab(subtab) {
                 this.playSound('click');
+                this.resumenSubtab = subtab;
+                document.getElementById('resumen-tab-dias').classList.toggle('active', subtab === 'dias');
+                document.getElementById('resumen-tab-ordenes').classList.toggle('active', subtab === 'ordenes');
+                this.openHistory();
+            }
+
+            openHistory() {
+                const now = new Date();
+                const dateFormatted = now.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                document.getElementById('resumen-date-title').textContent = `Resumen del ${dateFormatted}`;
+
                 const tx = this.db.transaction('history', 'readonly');
                 const req = tx.objectStore('history').getAll();
                 req.onsuccess = () => {
                     const history = req.result.reverse(); 
                     const list = document.getElementById('history-list');
-                    if (history.length === 0) {
-                        list.innerHTML = `<div style="text-align:center; padding: 40px 20px; color: var(--text-secondary);">Sin envíos recientes.</div>`;
-                    } else {
-                        // Agrupar por fecha
-                        const grouped = {};
-                        history.forEach(h => {
-                            const d = new Date(h.date);
-                            const dateStr = d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
-                            if (!grouped[dateStr]) grouped[dateStr] = [];
-                            grouped[dateStr].push(h);
-                        });
 
+                    const grouped = {};
+                    let pedidosCount = 0;
+                    let casosCount = 0;
+
+                    history.forEach(h => {
+                        if (h.type === 'Caso') casosCount++;
+                        else pedidosCount++;
+                        const d = new Date(h.date);
+                        const dateStr = d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+                        if (!grouped[dateStr]) grouped[dateStr] = [];
+                        grouped[dateStr].push(h);
+                    });
+
+                    document.getElementById('resumen-count-dias').textContent = Object.keys(grouped).length;
+                    document.getElementById('resumen-count-ordenes').textContent = history.length;
+
+                    if (history.length === 0) {
+                        list.innerHTML = `<div style="text-align:center; padding: 48px 20px; color: var(--text-secondary);">Sin envíos recientes.</div>`;
+                    } else if (this.resumenSubtab === 'dias') {
                         let html = '';
+                        let dayNum = Object.keys(grouped).length;
+                        for (const [date, items] of Object.entries(grouped)) {
+                            const times = items.map(i => new Date(i.date).getTime()).sort((a, b) => a - b);
+                            const startStr = new Date(times[0]).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+                            const endStr = new Date(times[times.length - 1]).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+                            html += `
+                            <div class="day-summary-card" onclick="app.switchResumenSubtab('ordenes')">
+                                <div class="day-summary-top">
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <span class="day-num-circle">${dayNum}</span>
+                                        <strong style="color:var(--navy); font-size:15px; text-transform:capitalize;">${date}</strong>
+                                        <span class="day-status-pill"><span style="width:6px;height:6px;border-radius:50%;background:var(--success);"></span> ${items.length} envíos</span>
+                                    </div>
+                                    <i class="fas fa-chevron-right" style="color:var(--primary); font-size:14px;"></i>
+                                </div>
+                                <div style="margin-top:10px; font-size:13px; color:var(--text-dark);">De: ${startStr} a ${endStr} horas</div>
+                            </div>`;
+                            dayNum--;
+                        }
+                        list.innerHTML = html;
+                    } else {
+                        let html = `
+                        <div class="stats-row">
+                            <div class="stat-mini-card">
+                                <div class="stat-mini-label">Pedidos</div>
+                                <div class="stat-mini-value">
+                                    <span class="stat-mini-icon" style="background:var(--success-soft); color:var(--success);"><i class="fas fa-check-circle"></i></span>
+                                    <span>${pedidosCount}</span>
+                                </div>
+                            </div>
+                            <div class="stat-mini-card">
+                                <div class="stat-mini-label">Casos</div>
+                                <div class="stat-mini-value">
+                                    <span class="stat-mini-icon" style="background:var(--warning-soft); color:var(--warning);"><i class="fas fa-exclamation-triangle"></i></span>
+                                    <span>${casosCount}</span>
+                                </div>
+                            </div>
+                            <div class="stat-mini-card">
+                                <div class="stat-mini-label">Total</div>
+                                <div class="stat-mini-value">
+                                    <span class="stat-mini-icon" style="background:var(--primary-soft); color:var(--primary);"><i class="fas fa-box"></i></span>
+                                    <span>${history.length}</span>
+                                </div>
+                            </div>
+                        </div>`;
+
                         const todayStr = new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
 
                         for (const [date, items] of Object.entries(grouped)) {
@@ -1858,16 +2702,20 @@
                                 const isCaso = h.type === 'Caso';
                                 html += `
                                 <div class="history-card ${isCaso ? 'caso' : ''}">
-                                    <div style="display:flex; align-items:center; gap:12px;">
-                                        <input type="checkbox" class="history-cb" value="${h.code}" data-type="${h.type}" ${isTodayGroup ? 'checked' : ''} style="width:18px; height:18px; accent-color:var(--primary);">
+                                    <div style="display:flex; align-items:flex-start; gap:12px;">
+                                        <input type="checkbox" class="history-cb" value="${h.code}" data-type="${h.type}" ${isTodayGroup ? 'checked' : ''} style="width:18px; height:18px; margin-top:3px; accent-color:var(--primary);">
                                         <div>
-                                            <strong>${h.type} <span onclick="app.copySingleCode('${h.code}', '${h.type}')" style="cursor:pointer; text-decoration:underline; color:var(--primary);">${h.code}</span></strong>
+                                            <strong>${h.type} <span onclick="app.copySingleCode('${h.code}', '${h.type}')" style="cursor:pointer; text-decoration:underline; color:var(--navy);">${h.code}</span></strong>
                                             <small>${new Date(h.date).toLocaleTimeString('es-PE', { hour:'2-digit', minute:'2-digit' })}</small>
+                                            <span class="order-pill ${isCaso ? 'caso-pill' : ''}">
+                                                <i class="fas ${isCaso ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${isCaso ? 'Caso' : 'Entregado'}
+                                            </span>
                                         </div>
                                     </div>
-                                    <div style="display:flex; gap:8px; align-items:center;">
-                                        <button onclick="app.viewHistoryPhotos('${h.code}', '${h.date}')" class="history-badge" style="border:none; cursor:pointer;">${h.photoCount} <i class="fas fa-camera"></i></button>
-                                        <button onclick="app.deleteHistoryRecord(${h.id}, '${h.code}', '${h.date}', event)" style="background:var(--danger); color:white; border:none; border-radius:8px; width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 4px rgba(217,48,37,0.2);"><i class="fas fa-trash"></i></button>
+                                    <div style="display:flex; gap:6px; align-items:center;">
+                                        <button onclick="app.viewHistoryPhotos(${h.id}, '${h.code}', '${h.date}')" class="history-badge">${h.photoCount} <i class="fas fa-camera"></i></button>
+                                        <button onclick="app.editHistoryRecord(${h.id}, event)" class="edit-history-btn" title="Editar y reenviar sesión"><i class="fas fa-pen"></i></button>
+                                        <button onclick="app.deleteHistoryRecord(${h.id}, '${h.code}', '${h.date}', event)" class="delete-history-btn" title="Eliminar"><i class="fas fa-trash"></i></button>
                                     </div>
                                 </div>`;
                             });
@@ -1875,49 +2723,143 @@
                         list.innerHTML = html;
                     }
                     document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('account-screen').style.display = 'none';
                     document.getElementById('history-screen').style.display = 'flex';
+                    document.getElementById('nav-inicio').classList.remove('active');
+                    document.getElementById('nav-cuenta').classList.remove('active');
+                    document.getElementById('nav-resumen').classList.add('active');
                 };
             }
 
             closeHistory() {
                 this.playSound('click');
-                document.getElementById('history-screen').style.display = 'none';
-                document.getElementById('login-screen').style.display = 'flex';
+                this.switchTab('inicio');
             }
 
-            async viewHistoryPhotos(code, dateIso) {
+            async editHistoryRecord(id, event) {
+                if (event) event.stopPropagation();
                 this.playSound('click');
-                let hasPerm = await this.verifyDirectoryPermission();
-                if (!hasPerm) {
-                    this.showToast('Selecciona la carpeta local primero', 'info');
-                    await this.selectDirectory();
-                    return;
-                }
+                this.showLoading(true, 'Abriendo sesión para editar...');
+
+                const tx = this.db.transaction('history', 'readonly');
+                const req = tx.objectStore('history').get(id);
+                req.onsuccess = async () => {
+                    const record = req.result;
+                    if (!record) {
+                        this.showLoading(false);
+                        this.showToast('Registro no encontrado', 'error');
+                        return;
+                    }
+
+                    let blobs = (record.photos && record.photos.length > 0) ? record.photos : [];
+                    if (blobs.length === 0 && this.dirHandle) {
+                        try {
+                            const hasPerm = await this.verifyDirectoryPermission();
+                            if (hasPerm) {
+                                const targetDate = new Date(record.date);
+                                const pad = (n) => String(n).padStart(2, '0');
+                                const datePrefix = `${targetDate.getFullYear()}-${pad(targetDate.getMonth()+1)}-${pad(targetDate.getDate())}`;
+                                for await (const entry of this.dirHandle.values()) {
+                                    if (entry.kind === 'file' && entry.name.startsWith(`${record.code}_${datePrefix}`)) {
+                                        blobs.push(await entry.getFile());
+                                    }
+                                }
+                            }
+                        } catch (e) {}
+                    }
+
+                    this.session.code = record.code;
+                    this.session.type = record.type;
+                    this.session.phrase = record.phrase || document.getElementById('custom-phrase').value || 'entregado correctamente';
+                    this.editingHistoryId = record.id;
+
+                    this.setStorage('session_code', this.session.code);
+                    this.setStorage('session_type', this.session.type);
+                    this.setStorage('session_phrase', this.session.phrase);
+                    this.setStorage('session_editing_id', String(record.id));
+
+                    await this.clearDB();
+                    this.photos = [];
+
+                    if (blobs.length > 0) {
+                        const pTx = this.db.transaction('photos', 'readwrite');
+                        const pStore = pTx.objectStore('photos');
+                        blobs.forEach(blob => {
+                            const addReq = pStore.add({ blob });
+                            addReq.onsuccess = (e) => {
+                                this.photos.push({
+                                    id: e.target.result,
+                                    blob,
+                                    url: URL.createObjectURL(blob),
+                                    isProcessing: false
+                                });
+                            };
+                        });
+                        pTx.oncomplete = () => {
+                            this.showLoading(false);
+                            document.getElementById('history-screen').style.display = 'none';
+                            this.goToGallery();
+                        };
+                    } else {
+                        this.showLoading(false);
+                        document.getElementById('history-screen').style.display = 'none';
+                        this.openCameraView();
+                    }
+                };
+            }
+
+            async viewHistoryPhotos(id, code, dateIso) {
+                this.playSound('click');
                 this.showLoading(true, 'Cargando fotos...');
+
                 try {
+                    const record = await new Promise((resolve) => {
+                        const tx = this.db.transaction('history', 'readonly');
+                        const req = tx.objectStore('history').get(id);
+                        req.onsuccess = () => resolve(req.result);
+                        req.onerror = () => resolve(null);
+                    });
+
                     const targetDate = new Date(dateIso);
-                    const pad = (n) => String(n).padStart(2, '0');
-                    const datePrefix = `${targetDate.getFullYear()}-${pad(targetDate.getMonth()+1)}-${pad(targetDate.getDate())}`;
-                    
                     let allUrls = [];
-                    let indexCount = 0;
                     let html = '';
 
-                    for await (const entry of this.dirHandle.values()) {
-                        if (entry.kind === 'file' && entry.name.startsWith(`${code}_${datePrefix}`)) {
-                            const file = await entry.getFile();
-                            const url = URL.createObjectURL(file);
+                    if (record && record.photos && record.photos.length > 0) {
+                        record.photos.forEach((blob, idx) => {
+                            const url = URL.createObjectURL(blob);
                             allUrls.push(url);
-                            html += `<div onclick="app.openFullscreenViewer(${indexCount}, 'local')" style="aspect-ratio:3/4; border-radius:10px; overflow:hidden; border:1px solid #E8EAED; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+                            html += `<div onclick="app.openFullscreenViewer(${idx}, 'local')" style="aspect-ratio:3/4; border-radius:10px; overflow:hidden; border:1px solid var(--border-soft); cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
                                         <img src="${url}" style="width:100%; height:100%; object-fit:cover;">
                                      </div>`;
-                            indexCount++;
+                        });
+                    } else {
+                        let hasPerm = await this.verifyDirectoryPermission();
+                        if (!hasPerm) {
+                            this.showLoading(false);
+                            this.showToast('Selecciona la carpeta local primero', 'info');
+                            await this.selectDirectory();
+                            return;
+                        }
+                        const pad = (n) => String(n).padStart(2, '0');
+                        const datePrefix = `${targetDate.getFullYear()}-${pad(targetDate.getMonth()+1)}-${pad(targetDate.getDate())}`;
+                        let indexCount = 0;
+
+                        for await (const entry of this.dirHandle.values()) {
+                            if (entry.kind === 'file' && entry.name.startsWith(`${code}_${datePrefix}`)) {
+                                const file = await entry.getFile();
+                                const url = URL.createObjectURL(file);
+                                allUrls.push(url);
+                                html += `<div onclick="app.openFullscreenViewer(${indexCount}, 'local')" style="aspect-ratio:3/4; border-radius:10px; overflow:hidden; border:1px solid var(--border-soft); cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+                                            <img src="${url}" style="width:100%; height:100%; object-fit:cover;">
+                                         </div>`;
+                                indexCount++;
+                            }
                         }
                     }
-                    
+
                     this.fsUrls = allUrls;
                     if (allUrls.length === 0) {
-                        this.showToast('No se encontraron fotos locales', 'error');
+                        this.showToast('No se encontraron fotos', 'error');
                         this.showLoading(false);
                         return;
                     }
@@ -2006,6 +2948,7 @@
 
             async goHomeFromCamera() {
                 this.playSound('click');
+                this.stopDocDetector();
                 if (this.photos.length > 0) {
                     const pendingCount = await this.getPendingCount();
                     if (pendingCount >= 5) {
@@ -2016,6 +2959,12 @@
                     await this.savePendingSession();
                 }
                 
+                this.editingHistoryId = null;
+                this.removeStorage('session_editing_id');
+                this.removeStorage('session_code');
+                this.removeStorage('session_type');
+                this.removeStorage('session_phrase');
+
                 if(this.stream) {
                     const track = this.stream.getVideoTracks()[0];
                     if (track && track.getCapabilities().torch) {
@@ -2024,8 +2973,9 @@
                     this.stream.getTracks().forEach(t=>t.stop());
                 }
                 document.getElementById('camera-app').style.display = 'none';
-                document.getElementById('login-screen').style.display = 'flex';
-                this.renderPendingSessions();
+                this.session.code = '';
+                this.updateCodeDisplay();
+                this.switchTab('inicio');
             }
 
             async confirmReset() {
@@ -2035,6 +2985,8 @@
                     const tx = this.db.transaction('pending_sessions', 'readwrite');
                     tx.objectStore('pending_sessions').clear();
                     
+                    this.editingHistoryId = null;
+                    this.removeStorage('session_editing_id');
                     this.removeStorage('session_code');
                     this.removeStorage('session_type');
                     this.removeStorage('session_phrase');
