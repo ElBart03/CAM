@@ -825,10 +825,8 @@
         }
 
         .fab-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            flex-shrink: 0;
+            width: 100%;
             padding: 12px 16px calc(18px + var(--safe-bottom));
             background: var(--ios-glass);
             backdrop-filter: saturate(180%) blur(20px);
@@ -838,6 +836,99 @@
             grid-template-columns: 1fr 1.65fr;
             gap: 10px;
             z-index: 50;
+        }
+
+        /* Tarjetas de Historial y Sesiones Guardadas */
+        .history-card {
+            background: var(--ios-card);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: transform 0.14s var(--spring);
+        }
+        .history-card:active {
+            transform: scale(0.98);
+        }
+        .history-card.pending {
+            border-left: 4px solid var(--ios-blue);
+        }
+        .history-card.caso {
+            border-left: 4px solid var(--ios-red);
+        }
+        .mini-icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s ease;
+        }
+        .mini-icon-btn:active {
+            transform: scale(0.9);
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .stat-card {
+            background: var(--ios-card);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .stat-card span {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ios-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .stat-card strong {
+            display: block;
+            margin-top: 4px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--ios-label);
+        }
+
+        /* Filas de Configuración */
+        .settings-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 0.5px solid var(--ios-separator);
+        }
+        .settings-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .settings-row:first-child {
+            padding-top: 0;
+        }
+        .settings-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
             flex-shrink: 0;
         }
 
@@ -1252,8 +1343,9 @@
             <button class="round-action-btn tap-scale" style="width:40px; height:40px; border-radius:12px; background:var(--ios-blue-soft); color:var(--ios-blue); box-shadow:none;" onclick="app.goHomeFromGallery()">
                 <i class="fas fa-house"></i>
             </button>
+        </header>
         <div class="gallery-scroll">
-            <div class="content-wrap" style="padding-bottom: 110px;">
+            <div class="content-wrap" style="padding-bottom: 24px;">
                 <div class="ios-card" style="padding:12px 14px;">
                     <p class="section-label" style="margin:0;">Mensaje a enviar</p>
                     <textarea id="review-message" rows="2" class="ios-input" style="height:auto; padding:10px 12px; resize:none;"></textarea>
