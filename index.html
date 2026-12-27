@@ -84,6 +84,12 @@
             z-index: 40;
             background: var(--ios-bg);
             padding-bottom: 0;
+            overflow: hidden;
+        }
+        .gallery-scroll {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .screen.overlay-screen.hidden-screen {
@@ -832,68 +838,6 @@
             grid-template-columns: 1fr 1.65fr;
             gap: 10px;
             z-index: 50;
-        }
-
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        .stat-card {
-            background: #fff;
-            border-radius: 14px;
-            padding: 12px;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
-        }
-        .stat-card span { font-size: 11px; color: var(--ios-secondary); font-weight: 600; display: block; }
-        .stat-card strong { font-size: 20px; font-weight: 800; color: var(--ios-label); margin-top: 2px; display: block; }
-
-        .history-card {
-            background: #fff;
-            border-radius: 16px;
-            padding: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
-            margin-bottom: 10px;
-        }
-        .history-card.caso { border-left: 4px solid var(--ios-red); }
-        .history-card.pending { border-left: 4px solid var(--ios-blue); }
-
-        .mini-icon-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        /* Fila de Configuración limpia estilo iPhone */
-        .settings-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 0.5px solid var(--ios-separator);
-        }
-        .settings-row:last-child { border-bottom: none; padding-bottom: 2px; }
-        .settings-row:first-child { padding-top: 2px; }
-
-        .settings-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 15px;
             flex-shrink: 0;
         }
 
@@ -1308,14 +1252,14 @@
             <button class="round-action-btn tap-scale" style="width:40px; height:40px; border-radius:12px; background:var(--ios-blue-soft); color:var(--ios-blue); box-shadow:none;" onclick="app.goHomeFromGallery()">
                 <i class="fas fa-house"></i>
             </button>
-        </header>
-
-        <div class="content-wrap" style="padding-bottom: 110px;">
-            <div class="ios-card" style="padding:12px 14px;">
-                <p class="section-label" style="margin:0;">Mensaje a enviar</p>
-                <textarea id="review-message" rows="2" class="ios-input" style="height:auto; padding:10px 12px; resize:none;"></textarea>
+        <div class="gallery-scroll">
+            <div class="content-wrap" style="padding-bottom: 110px;">
+                <div class="ios-card" style="padding:12px 14px;">
+                    <p class="section-label" style="margin:0;">Mensaje a enviar</p>
+                    <textarea id="review-message" rows="2" class="ios-input" style="height:auto; padding:10px 12px; resize:none;"></textarea>
+                </div>
+                <div class="photo-grid" id="gallery-grid"></div>
             </div>
-            <div class="photo-grid" id="gallery-grid"></div>
         </div>
 
         <div class="fab-bar">
@@ -1962,8 +1906,8 @@
                         audio: false,
                         video: {
                             facingMode: this.facingMode,
-                            width: { ideal: this.hdMode ? 3840 : 1920 },
-                            height: { ideal: this.hdMode ? 2160 : 1080 },
+                            width: { ideal: this.hdMode ? 1920 : 1280 },
+                            height: { ideal: this.hdMode ? 1080 : 720 },
                             frameRate: { ideal: 60, min: 30 }
                         }
                     });
@@ -2397,4 +2341,4 @@
         const app = new ManualesCamApp();
     </script>
 </body>
-</html
+</html>
