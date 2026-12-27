@@ -106,69 +106,69 @@
             justify-content: space-between;
             gap: 12px;
         }
-
-        .ios-brand {
+        .home-hero {
+            background: linear-gradient(135deg, #007AFF 0%, #0051A8 100%);
+            border-radius: 22px;
+            padding: 18px 18px 16px;
+            color: #fff;
+            box-shadow: 0 10px 26px rgba(0, 122, 255, 0.24);
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 12px;
         }
-
-        .ios-app-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: linear-gradient(145deg, #0A84FF, #0056B3);
-            color: #fff;
+        .home-hero h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .home-hero p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+        }
+        .home-hero-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
-            font-size: 15px;
-            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.28);
-        }
-
-        .ios-title {
-            margin: 0;
             font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.4px;
-            line-height: 1.1;
+            flex-shrink: 0;
         }
-
-        .ios-subtitle {
-            font-size: 11px;
-            color: var(--ios-secondary);
-            font-weight: 500;
-            display: block;
-            margin-top: 2px;
+        .history-day-group {
+            margin-bottom: 16px;
         }
-
-        .status-badge {
-            display: inline-flex;
+        .history-day-header {
+            display: flex;
             align-items: center;
-            gap: 5px;
-            padding: 5px 10px;
-            border-radius: 999px;
-            background: var(--ios-green-soft);
-            color: #1B873F;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ios-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 10px 4px 8px;
+        }
+        .history-day-header.today {
+            color: var(--ios-blue);
+        }
+        .history-subgroup-label {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin: 8px 4px 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-
-        .status-badge.offline {
-            background: var(--ios-orange-soft);
-            color: #B25E00;
-        }
-
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: currentColor;
-        }
-
-        /* Contenedor principal fluido para una mano en celular */
-        .content-wrap {
+        .history-subgroup-label.pedidos { color: #1B873F; }
+        .history-subgroup-label.casos { color: var(--ios-red); }
             width: 100%;
             max-width: 480px;
             margin: 0 auto;
@@ -784,13 +784,13 @@
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 12px 16px calc(16px + var(--safe-bottom));
+            padding: 12px 16px calc(18px + var(--safe-bottom));
             background: var(--ios-glass);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
             border-top: 0.5px solid var(--ios-separator);
             display: grid;
-            grid-template-columns: 1fr 1.5fr;
+            grid-template-columns: 1fr 1.65fr;
             gap: 10px;
             z-index: 50;
         }
@@ -1016,13 +1016,17 @@
                     <span class="ios-subtitle">Registro de Evidencias</span>
                 </div>
             </div>
-            <span class="status-badge" id="network-badge">
-                <span class="status-dot"></span>
-                <span id="network-text">Listo</span>
-            </span>
         </header>
 
         <div class="content-wrap">
+            <div class="home-hero">
+                <div>
+                    <h2>Listo para registrar</h2>
+                    <p>Ingresa el código, escanea o dicta por voz</p>
+                </div>
+                <div class="home-hero-icon"><i class="fas fa-camera-retro"></i></div>
+            </div>
+
             <section class="ios-card">
                 <div>
                     <p class="section-label">Código de Pedido / Caso</p>
@@ -1049,7 +1053,7 @@
                         </button>
                     </div>
 
-                    <div class="numpad-wrapper open" id="numpad-wrapper">
+                    <div class="numpad-wrapper" id="numpad-wrapper">
                         <div class="numpad">
                             <button class="num-key" onclick="app.typeDigit(1)">1</button>
                             <button class="num-key" onclick="app.typeDigit(2)">2</button>
@@ -1101,12 +1105,12 @@
     </button>
 
     <!-- =========================================================
-         PANTALLA 2: RESUMEN / HISTORIAL
+         PANTALLA 2: HISTORIAL
          ========================================================= -->
     <section id="history-screen" class="screen hidden-screen">
         <header class="ios-header">
             <div>
-                <h2 class="ios-title" id="resumen-date-title">Resumen</h2>
+                <h2 class="ios-title" id="resumen-date-title">Historial</h2>
                 <span class="ios-subtitle">Guardado permanente en el equipo</span>
             </div>
             <button class="round-action-btn tap-scale" style="width:40px; height:40px; border-radius:12px;" onclick="app.copySelectedCodes()" title="Copiar seleccionados">
@@ -1276,11 +1280,11 @@
         </div>
 
         <div class="fab-bar">
-            <button class="btn-soft tap-scale" onclick="app.backToCamera()">
-                <i class="fas fa-camera"></i> Más fotos
-            </button>
             <button class="btn-primary tap-scale" style="background:var(--ios-green); box-shadow:0 6px 16px rgba(52,199,89,0.32);" onclick="app.executeShare()">
                 Compartir <i class="fab fa-whatsapp" style="font-size:18px;"></i>
+            </button>
+            <button class="btn-primary tap-scale" onclick="app.backToCamera()">
+                <i class="fas fa-camera"></i> Más fotos
             </button>
         </div>
     </section>
@@ -1310,7 +1314,7 @@
         </div>
     </div>
 
-    <!-- BARRA DE NAVEGACIÓN INFERIOR (Inicio | Resumen | Configuración) -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR (Inicio | Historial | Configuración) -->
     <nav id="bottom-nav">
         <button class="nav-item active" id="nav-inicio" onclick="app.switchTab('inicio')">
             <i class="fas fa-house"></i>
@@ -1318,7 +1322,7 @@
         </button>
         <button class="nav-item" id="nav-resumen" onclick="app.switchTab('resumen')">
             <i class="fas fa-clock-rotate-left"></i>
-            <span>Resumen</span>
+            <span>Historial</span>
         </button>
         <button class="nav-item" id="nav-config" onclick="app.switchTab('config')">
             <i class="fas fa-gear"></i>
@@ -2141,7 +2145,7 @@
                 this.session.code = '';
                 this.updateCodeDisplay();
                 document.getElementById('gallery-screen').classList.add('hidden-screen');
-                this.showToast('Guardado en Resumen');
+                this.showToast('Guardado en Historial');
                 this.switchTab('inicio');
             }
 
@@ -2159,11 +2163,25 @@
                     const history = (e.target.result || []).reverse();
                     const grouped = {};
                     let pedidos = 0, casos = 0;
+                    const todayKey = new Date().toLocaleDateString('es-PE');
+
                     history.forEach(h => {
                         h.type === 'Caso' ? casos++ : pedidos++;
-                        const d = new Date(h.date).toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
-                        (grouped[d] = grouped[d] || []).push(h);
+                        const dObj = new Date(h.date);
+                        const dayKey = dObj.toLocaleDateString('es-PE');
+                        const label = dObj.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+                        if (!grouped[dayKey]) {
+                            grouped[dayKey] = {
+                                label: dayKey === todayKey ? `Hoy • ${label}` : label,
+                                isToday: dayKey === todayKey,
+                                pedidos: [],
+                                casos: []
+                            };
+                        }
+                        if (h.type === 'Caso') grouped[dayKey].casos.push(h);
+                        else grouped[dayKey].pedidos.push(h);
                     });
+
                     document.getElementById('resumen-count-dias').textContent = Object.keys(grouped).length;
                     document.getElementById('resumen-count-ordenes').textContent = history.length;
 
@@ -2173,23 +2191,21 @@
                         return;
                     }
                     if (this.resumenSubtab === 'dias') {
-                        list.innerHTML = Object.entries(grouped).map(([date, items]) => `
+                        list.innerHTML = Object.values(grouped).map(g => `
                             <div class="history-card" onclick="app.switchResumenSubtab('ordenes')">
-                                <div><strong style="text-transform:capitalize;">${date}</strong><small style="display:block;color:var(--ios-secondary);">${items.length} envíos</small></div>
+                                <div>
+                                    <strong style="text-transform:capitalize;">${g.label}</strong>
+                                    <small style="display:block;color:var(--ios-secondary);">${g.pedidos.length} pedido(s) • ${g.casos.length} caso(s)</small>
+                                </div>
                                 <i class="fas fa-chevron-right" style="color:#C7C7CC;"></i>
                             </div>`).join('');
                         return;
                     }
-                    let html = `<div class="stats-row" style="margin-bottom:14px;">
-                        <div class="stat-card"><span>Pedidos</span><strong>${pedidos}</strong></div>
-                        <div class="stat-card"><span>Casos</span><strong>${casos}</strong></div>
-                        <div class="stat-card"><span>Total</span><strong>${history.length}</strong></div>
-                    </div>`;
-                    history.forEach(h => {
-                        html += `
+
+                    const renderCard = (h, isToday) => `
                         <div class="history-card ${h.type === 'Caso' ? 'caso' : ''}">
                             <div style="display:flex; align-items:center; gap:10px;">
-                                <input type="checkbox" class="history-cb" value="${h.code}" data-type="${h.type}" checked style="width:18px; height:18px; accent-color:var(--ios-blue);">
+                                <input type="checkbox" class="history-cb" value="${h.code}" data-type="${h.type}" ${isToday ? 'checked' : ''} style="width:18px; height:18px; accent-color:var(--ios-blue);">
                                 <div>
                                     <strong>${h.type} ${h.code}</strong>
                                     <small style="display:block; color:var(--ios-secondary);">${new Date(h.date).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })} • ${h.photoCount} foto(s)</small>
@@ -2200,6 +2216,29 @@
                                 <button class="mini-icon-btn" style="background:var(--ios-red-soft); color:var(--ios-red);" onclick="app.deleteHistoryRecord(${h.id})"><i class="fas fa-trash"></i></button>
                             </div>
                         </div>`;
+
+                    let html = `<div class="stats-row" style="margin-bottom:14px;">
+                        <div class="stat-card"><span>Pedidos</span><strong>${pedidos}</strong></div>
+                        <div class="stat-card"><span>Casos</span><strong>${casos}</strong></div>
+                        <div class="stat-card"><span>Total</span><strong>${history.length}</strong></div>
+                    </div>`;
+
+                    Object.values(grouped).forEach(g => {
+                        const totalDay = g.pedidos.length + g.casos.length;
+                        html += `<div class="history-day-group">
+                            <div class="history-day-header ${g.isToday ? 'today' : ''}">
+                                <span>${g.label}</span>
+                                <span>${totalDay} total</span>
+                            </div>`;
+                        if (g.pedidos.length) {
+                            html += `<div class="history-subgroup-label pedidos"><i class="fas fa-box"></i> Pedidos (${g.pedidos.length})</div>`;
+                            html += g.pedidos.map(h => renderCard(h, g.isToday)).join('');
+                        }
+                        if (g.casos.length) {
+                            html += `<div class="history-subgroup-label casos"><i class="fas fa-circle-exclamation"></i> Casos (${g.casos.length})</div>`;
+                            html += g.casos.map(h => renderCard(h, g.isToday)).join('');
+                        }
+                        html += `</div>`;
                     });
                     list.innerHTML = html;
                 };
